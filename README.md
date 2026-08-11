@@ -16,7 +16,11 @@
 
 ## 📖 Overview
 
-**Poshaarya** is a comprehensive, production-ready SaaS platform built to seamlessly track and improve users' nutrition, health, and fitness goals. It provides AI-powered predictions, personalized meal and workout plans, body measurement tracking, and a full suite of features intended for health professionals and everyday fitness enthusiasts. 
+**Poshaarya** is a comprehensive, production-ready SaaS platform built to seamlessly track and improve users' nutrition, health, and fitness goals.
+Its basic meaning is Poshan + Ahar + Aarogya, which means Ahar that gives us Poshan and maintains our Aarogya
+It provides AI-powered predictions, personalized meal and workout plans, body measurement tracking, and a full suite of features intended for health professionals and everyday fitness enthusiasts.
+
+
 
 ## ✨ Features
 
