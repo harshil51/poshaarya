@@ -3,7 +3,11 @@ FROM node:20-alpine AS builder
 WORKDIR /app
 
 COPY package.json package-lock.json ./
-RUN npm ci --only=production
+COPY prisma ./prisma
+
+RUN npm ci
+RUN npx prisma generate
+RUN npm prune --production
 
 FROM node:20-alpine AS runner
 
@@ -17,10 +21,7 @@ COPY --from=builder /app/node_modules ./node_modules
 COPY package.json ./
 COPY prisma ./prisma
 COPY src ./src
-COPY public ./public
-COPY views ./views
-
-RUN npx prisma generate
+COPY frontend ./frontend
 
 EXPOSE 8080
 
