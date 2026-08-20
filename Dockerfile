@@ -17,8 +17,7 @@ COPY --from=builder /app/node_modules ./node_modules
 COPY package.json ./
 COPY prisma ./prisma
 COPY src ./src
-COPY public ./public
-COPY views ./views
+COPY frontend ./frontend
 
 RUN npx prisma generate
 
