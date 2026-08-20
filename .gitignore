@@ -24,6 +24,7 @@ prisma/migrations/
 # Build
 dist/
 build/
+swagger.json
 
 # IDE
 .vscode/

@@ -1,5 +1,4 @@
 const helmet = require('helmet');
-const cors = require('cors');
 const hpp = require('hpp');
 const config = require('../config/environment');
 

@@ -67,7 +67,9 @@
     "zod": "^3.23.8"
   },
   "devDependencies": {
+    "@eslint/js": "^9.39.5",
     "eslint": "^9.14.0",
+    "globals": "^15.15.0",
     "jest": "^29.7.0",
     "nodemon": "^3.1.7",
     "prisma": "^5.22.0",

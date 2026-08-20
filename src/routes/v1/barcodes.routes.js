@@ -7,7 +7,6 @@ const validate = require('../../middlewares/validate');
 const {
   createBarcodeSchema,
   paramsIdSchema,
-  lookupSchema,
 } = require('../../validators/barcodes/barcodes.validator');
 
 router.get('/:barcode', barcodesController.lookup);
