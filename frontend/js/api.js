@@ -45,6 +45,35 @@ const api = {
   async getProfile() {
     return this.request('/profile');
   },
+
+  async updateProfile(profileData) {
+    return this.request('/auth/profile', {
+      method: 'PATCH',
+      body: JSON.stringify(profileData)
+    });
+  },
+
+  async getFitnessProfile() {
+    return this.request('/fitness-profile');
+  },
+
+  async upsertFitnessProfile(fitnessData) {
+    return this.request('/fitness-profile', {
+      method: 'PUT',
+      body: JSON.stringify(fitnessData)
+    });
+  },
+
+  async getHealthProfile() {
+    return this.request('/health-profile');
+  },
+
+  async upsertHealthProfile(healthData) {
+    return this.request('/health-profile', {
+      method: 'PUT',
+      body: JSON.stringify(healthData)
+    });
+  },
   
   // ─── Daily Calories & Macros ─────────────────────────────
   async getDailySummary(date) {

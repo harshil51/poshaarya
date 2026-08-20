@@ -1093,7 +1093,7 @@
           <a href="/dashboard/analytics" class="nav-link">Analytics</a>
           <a href="/dashboard/food" class="nav-link">Food</a>
           <a href="/dashboard/exercise" class="nav-link">Exercise</a>
-          <a href="/dashboard/progress" class="nav-link">Progress</a>
+          <a href="/dashboard/weight" class="nav-link">Progress</a>
         </div>
         <div class="nav-actions">
           <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">☾</button>
@@ -1318,13 +1318,15 @@
   </main>
 
   <script src="/js/api.js"></script>
-
-  <script src="/js/api.js"></script>
   <script>
     async function initDashboard() {
       try {
         // Fetch User Info
         const { data: { user } } = await api.getMe();
+        if (user && user.isProfileComplete === false) {
+          window.location.href = '/dashboard/profile';
+          return;
+        }
 
         // Fetch Daily Calories (today)
         const today = new Date().toISOString().split('T')[0];

@@ -20,7 +20,11 @@ async function webAuth(req, res, next) {
     const prisma = database.getClient();
     const user = await prisma.user.findUnique({
       where: { id: decoded.sub },
-      include: { profile: true },
+      include: {
+        profile: true,
+        fitnessProfile: true,
+        healthProfile: true,
+      },
     });
 
     if (!user || user.status !== 'ACTIVE' || user.deletedAt) {
@@ -28,11 +32,31 @@ async function webAuth(req, res, next) {
       return res.redirect('/login');
     }
 
+    const isProfileComplete = Boolean(
+      user.firstName &&
+      user.firstName.trim() &&
+      user.profile &&
+      user.profile.dateOfBirth &&
+      user.profile.gender &&
+      user.fitnessProfile &&
+      user.fitnessProfile.currentHeightCm &&
+      user.fitnessProfile.currentWeightKg &&
+      user.fitnessProfile.activityLevel
+    );
+
     req.user = {
       id: user.id,
       email: user.email,
       name: `${user.firstName} ${user.lastName || ''}`.trim() || user.email,
+      isProfileComplete,
     };
+
+    const currentPath = (req.originalUrl || req.path || '').split('?')[0];
+    const isProfilePage = currentPath === '/dashboard/profile' || currentPath === '/dashboard/profile/';
+
+    if (!isProfileComplete && !isProfilePage) {
+      return res.redirect('/dashboard/profile');
+    }
 
     next();
   } catch (err) {
@@ -59,9 +83,28 @@ async function redirectIfAuthenticated(req, res, next) {
     const prisma = database.getClient();
     const user = await prisma.user.findUnique({
       where: { id: decoded.sub },
+      include: {
+        profile: true,
+        fitnessProfile: true,
+      },
     });
 
     if (user && user.status === 'ACTIVE' && !user.deletedAt) {
+      const isProfileComplete = Boolean(
+        user.firstName &&
+        user.firstName.trim() &&
+        user.profile &&
+        user.profile.dateOfBirth &&
+        user.profile.gender &&
+        user.fitnessProfile &&
+        user.fitnessProfile.currentHeightCm &&
+        user.fitnessProfile.currentWeightKg &&
+        user.fitnessProfile.activityLevel
+      );
+
+      if (!isProfileComplete) {
+        return res.redirect('/dashboard/profile');
+      }
       return res.redirect('/dashboard');
     }
 

@@ -273,6 +273,11 @@ class AuthService {
     const prisma = database.getClient();
     const user = await prisma.user.findUnique({
       where: { id: userId },
+      include: {
+        profile: true,
+        fitnessProfile: true,
+        healthProfile: true,
+      },
     });
 
     if (!user) {
@@ -314,7 +319,14 @@ class AuthService {
       });
     }
 
-    const user = await prisma.user.findUnique({ where: { id: userId } });
+    const user = await prisma.user.findUnique({
+      where: { id: userId },
+      include: {
+        profile: true,
+        fitnessProfile: true,
+        healthProfile: true,
+      },
+    });
     return this._sanitizeUser(user);
   }
 
@@ -384,6 +396,18 @@ class AuthService {
   }
 
   _sanitizeUser(user) {
+    const isComplete = Boolean(
+      user.firstName &&
+      user.firstName.trim() &&
+      user.profile &&
+      user.profile.dateOfBirth &&
+      user.profile.gender &&
+      user.fitnessProfile &&
+      user.fitnessProfile.currentHeightCm &&
+      user.fitnessProfile.currentWeightKg &&
+      user.fitnessProfile.activityLevel
+    );
+
     return {
       id: user.id,
       firstName: user.firstName,
@@ -395,6 +419,10 @@ class AuthService {
       isPhoneVerified: user.isPhoneVerified,
       lastLoginAt: user.lastLoginAt,
       createdAt: user.createdAt,
+      profile: user.profile || null,
+      fitnessProfile: user.fitnessProfile || null,
+      healthProfile: user.healthProfile || null,
+      isProfileComplete: isComplete,
     };
   }
 }

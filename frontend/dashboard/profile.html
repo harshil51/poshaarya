@@ -1662,6 +1662,201 @@ tr:hover td {
         display: none;
       }
     }
+
+    /* ═══════════════════════════════════════════════════════════════
+       POSHAARYA - Profile Page Complete Styles
+       ═══════════════════════════════════════════════════════════════ */
+    .page-header {
+      margin-top: 24px;
+      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .page-title {
+      font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: clamp(26px, 3vw, 36px);
+      letter-spacing: -.02em;
+      background: linear-gradient(90deg, #22c55e, #14b8a6, #3b82f6);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .page-subtitle {
+      color: var(--gray-500);
+      font-size: 15px;
+      margin-top: 4px;
+    }
+
+    .profile-status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 30px;
+      font-size: 13px;
+      font-weight: 600;
+      backdrop-filter: blur(12px);
+      transition: all .3s ease;
+    }
+
+    .profile-status-badge.complete {
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      color: #22c55e;
+    }
+
+    .profile-status-badge.incomplete {
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      color: #f59e0b;
+    }
+
+    .dashboard-grid {
+      display: grid;
+      gap: 24px;
+    }
+
+    .dashboard-grid-cols-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .card {
+      background: var(--glass-bg, rgba(255, 255, 255, 0.7));
+      border: 1px solid var(--glass-border, rgba(0, 0, 0, 0.08));
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-radius: 20px;
+      box-shadow: 0 10px 30px -10px rgba(0,0,0,0.08);
+      overflow: hidden;
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+
+    [data-theme="dark"] .card {
+      background: rgba(18, 26, 51, 0.75);
+      border-color: rgba(255, 255, 255, 0.1);
+      box-shadow: 0 20px 40px -15px rgba(0,0,0,0.5);
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 36px -10px rgba(0,0,0,0.12);
+    }
+
+    .card-header {
+      padding: 20px 24px 16px;
+      border-bottom: 1px solid var(--glass-border, rgba(0, 0, 0, 0.06));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    [data-theme="dark"] .card-header {
+      border-bottom-color: rgba(255, 255, 255, 0.08);
+    }
+
+    .card-body {
+      padding: 24px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-label {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--gray-700);
+    }
+
+    [data-theme="dark"] .form-label {
+      color: #cbd5e1;
+    }
+
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--gray-300, rgba(0,0,0,0.15));
+      background: var(--white);
+      color: var(--gray-900);
+      font-size: 14.5px;
+      transition: all .2s ease;
+      outline: none;
+    }
+
+    [data-theme="dark"] .form-input,
+    [data-theme="dark"] .form-select,
+    [data-theme="dark"] .form-textarea {
+      background: rgba(15, 23, 42, 0.6);
+      border-color: rgba(255, 255, 255, 0.15);
+      color: #f8fafc;
+    }
+
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: var(--primary-500);
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.2);
+    }
+
+    .form-input:disabled, .form-select:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      background: rgba(0, 0, 0, 0.04);
+    }
+
+    .form-textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-size: 14.5px;
+      font-weight: 600;
+      transition: all .25s ease;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary-500, #22c55e), var(--primary-600, #16a34a));
+      color: white;
+      box-shadow: 0 8px 20px -6px rgba(34, 197, 94, 0.5);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 24px -6px rgba(34, 197, 94, 0.6);
+      background: linear-gradient(135deg, var(--primary-400, #4ade80), var(--primary-500, #22c55e));
+    }
+
+    @media (max-width: 900px) {
+      .dashboard-grid-cols-3 {
+        grid-template-columns: 1fr;
+      }
+      .card[style*="grid-column: span 1"],
+      .card[style*="grid-column: span 2"] {
+        grid-column: span 1 !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1678,7 +1873,7 @@ tr:hover td {
           <a href="/dashboard/analytics" class="nav-link">Analytics</a>
           <a href="/dashboard/food" class="nav-link">Food</a>
           <a href="/dashboard/exercise" class="nav-link">Exercise</a>
-          <a href="/dashboard/progress" class="nav-link">Progress</a>
+          <a href="/dashboard/weight" class="nav-link">Progress</a>
         </div>
         <div class="nav-actions">
           <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">☾</button>
@@ -1686,16 +1881,16 @@ tr:hover td {
           <div class="avatar-wrap">
             <button class="avatar-btn" id="avatarBtn" aria-haspopup="true" aria-expanded="false"
               aria-label="Account menu">
-              R
+              <span id="navAvatarLetter">R</span>
               <span class="avatar-ping"></span>
             </button>
 
             <div class="avatar-menu glass" id="avatarMenu">
               <div class="avatar-menu-head">
-                <div class="avatar-btn" style="width:34px;height:34px;font-size:12.5px;">R</div>
+                <div class="avatar-btn" style="width:34px;height:34px;font-size:12.5px;"><span id="menuAvatarLetter">R</span></div>
                 <div>
-                  <div class="who-name">Riya Sharma</div>
-                  <div class="who-email">riya@poshaarya.app</div>
+                  <div class="who-name" id="menuName">User</div>
+                  <div class="who-email" id="menuEmail">user@poshaarya.app</div>
                 </div>
               </div>
 
@@ -1741,23 +1936,29 @@ tr:hover td {
 
 
   <!-- Main Content -->
-  <main>
-    
-
-
-<div class="page-header">
-  <h1 class="page-title">My Profile</h1>
-  <p class="page-subtitle">Manage your personal information and health details</p>
-</div>
+  <main class="wrap">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">My Profile</h1>
+        <p class="page-subtitle">Manage your personal information and health details</p>
+      </div>
+      <div id="profileStatusBadge" class="profile-status-badge incomplete" style="display:none;"></div>
+    </div>
 
 <div class="page-content">
+  <!-- Incomplete Profile Warning Banner -->
+  <div id="incompleteProfileBanner" style="display:none; margin-bottom: var(--space-6); background: rgba(245, 158, 11, 0.15); border: 1px solid rgba(245, 158, 11, 0.4); color: #f59e0b; padding: 16px 20px; border-radius: var(--radius-lg);">
+    <strong>⚠️ Complete Your Profile:</strong> Please complete your required profile information (Date of Birth, Gender, Height, Weight, Activity Level) to unlock all dashboard features.
+  </div>
+
+  <div id="statusMessage" style="display:none; margin-bottom: var(--space-6); padding: 14px 18px; border-radius: var(--radius-lg); font-weight: 500;"></div>
+
   <div class="dashboard-grid dashboard-grid-cols-3" style="margin-bottom: var(--space-6);">
     <div class="card" style="grid-column: span 1;">
       <div class="card-body" style="text-align: center; padding: var(--space-8);">
-        <div class="avatar avatar-xl" style="margin: 0 auto var(--space-4); width: 96px; height: 96px; background: var(--gradient-primary); display: flex; align-items: center; justify-content: center; font-size: var(--text-3xl); color: white; font-weight: 700;">JD</div>
-        <h3 style="font-size: var(--text-xl); font-weight: 700;">John Doe</h3>
-        <p class="text-sm text-muted" style="margin-bottom: var(--space-4);">john.doe@example.com</p>
-        <button class="btn btn-outline btn-sm">Change Photo</button>
+        <div id="avatarLargeInitial" class="avatar avatar-xl" style="margin: 0 auto var(--space-4); width: 96px; height: 96px; background: var(--gradient-primary); display: flex; align-items: center; justify-content: center; font-size: var(--text-3xl); color: white; font-weight: 700;">U</div>
+        <h3 id="profileCardName" style="font-size: var(--text-xl); font-weight: 700;">User Name</h3>
+        <p id="profileCardEmail" class="text-sm text-muted" style="margin-bottom: var(--space-4);">user@poshaarya.app</p>
       </div>
     </div>
 
@@ -1766,42 +1967,43 @@ tr:hover td {
         <h3 style="font-size: var(--text-lg); font-weight: 700;">Personal Information</h3>
       </div>
       <div class="card-body">
-        <form>
+        <form id="personalInfoForm">
           <div class="form-row">
             <div class="form-group">
-              <label class="form-label">First Name</label>
-              <input type="text" class="form-input" value="John">
+              <label class="form-label">First Name *</label>
+              <input type="text" id="firstName" class="form-input" required placeholder="Enter first name">
             </div>
             <div class="form-group">
               <label class="form-label">Last Name</label>
-              <input type="text" class="form-input" value="Doe">
+              <input type="text" id="lastName" class="form-input" placeholder="Enter last name">
             </div>
           </div>
           <div class="form-row">
             <div class="form-group">
               <label class="form-label">Email</label>
-              <input type="email" class="form-input" value="john.doe@example.com">
+              <input type="email" id="email" class="form-input" disabled readonly>
             </div>
             <div class="form-group">
               <label class="form-label">Phone</label>
-              <input type="tel" class="form-input" value="+91 98765 43210">
+              <input type="tel" id="phone" class="form-input" disabled placeholder="Phone number">
             </div>
           </div>
           <div class="form-row">
             <div class="form-group">
-              <label class="form-label">Date of Birth</label>
-              <input type="date" class="form-input" value="1995-06-15">
+              <label class="form-label">Date of Birth *</label>
+              <input type="date" id="dateOfBirth" class="form-input" required>
             </div>
             <div class="form-group">
-              <label class="form-label">Gender</label>
-              <select class="form-select">
-                <option>Male</option>
-                <option>Female</option>
-                <option>Other</option>
+              <label class="form-label">Gender *</label>
+              <select id="gender" class="form-select" required>
+                <option value="">Select Gender</option>
+                <option value="MALE">Male</option>
+                <option value="FEMALE">Female</option>
+                <option value="OTHER">Other</option>
               </select>
             </div>
           </div>
-          <button class="btn btn-primary" style="margin-top: var(--space-4);">Save Changes</button>
+          <button type="submit" class="btn btn-primary" style="margin-top: var(--space-4);">Save Personal Info</button>
         </form>
       </div>
     </div>
@@ -1809,63 +2011,42 @@ tr:hover td {
 
   <div class="card">
     <div class="card-header">
-      <h3 style="font-size: var(--text-lg); font-weight: 700;">Health Details</h3>
+      <h3 style="font-size: var(--text-lg); font-weight: 700;">Health & Fitness Details</h3>
     </div>
     <div class="card-body">
-      <form>
+      <form id="healthDetailsForm">
         <div class="form-row">
           <div class="form-group">
-            <label class="form-label">Height (cm)</label>
-            <input type="number" class="form-input" value="175" step="0.1">
+            <label class="form-label">Height (cm) *</label>
+            <input type="number" id="heightCm" class="form-input" required placeholder="e.g. 175" min="30" max="300" step="0.1">
           </div>
           <div class="form-group">
-            <label class="form-label">Current Weight (kg)</label>
-            <input type="number" class="form-input" value="72.5" step="0.1">
+            <label class="form-label">Current Weight (kg) *</label>
+            <input type="number" id="currentWeightKg" class="form-input" required placeholder="e.g. 70" min="1" max="500" step="0.1">
           </div>
           <div class="form-group">
             <label class="form-label">Goal Weight (kg)</label>
-            <input type="number" class="form-input" value="68" step="0.1">
+            <input type="number" id="targetWeightKg" class="form-input" placeholder="e.g. 65" min="1" max="500" step="0.1">
           </div>
         </div>
         <div class="form-row">
           <div class="form-group">
-            <label class="form-label">Activity Level</label>
-            <select class="form-select">
-              <option>Sedentary</option>
-              <option selected>Lightly Active</option>
-              <option>Moderately Active</option>
-              <option>Very Active</option>
-              <option>Extremely Active</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label class="form-label">Diet Type</label>
-            <select class="form-select">
-              <option>Vegetarian</option>
-              <option>Vegan</option>
-              <option>Jain</option>
-              <option selected>Non-Vegetarian</option>
-              <option>Eggetarian</option>
-              <option>Keto</option>
-              <option>Paleo</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label class="form-label">Goal</label>
-            <select class="form-select">
-              <option selected>Weight Loss</option>
-              <option>Weight Gain</option>
-              <option>Maintain Weight</option>
-              <option>Build Muscle</option>
-              <option>General Fitness</option>
+            <label class="form-label">Activity Level *</label>
+            <select id="activityLevel" class="form-select" required>
+              <option value="">Select Activity Level</option>
+              <option value="SEDENTARY">Sedentary (Little or no exercise)</option>
+              <option value="LIGHTLY_ACTIVE">Lightly Active (Exercise 1-3 days/week)</option>
+              <option value="MODERATELY_ACTIVE">Moderately Active (Exercise 3-5 days/week)</option>
+              <option value="VERY_ACTIVE">Very Active (Exercise 6-7 days/week)</option>
+              <option value="EXTRA_ACTIVE">Extra Active (Hard exercise & physical job)</option>
             </select>
           </div>
         </div>
         <div class="form-group">
           <label class="form-label">Medical Conditions / Allergies</label>
-          <textarea class="form-textarea" placeholder="List any medical conditions or food allergies...">None</textarea>
+          <textarea id="medicalConditions" class="form-textarea" placeholder="List any medical conditions or food allergies..."></textarea>
         </div>
-        <button class="btn btn-primary" style="margin-top: var(--space-4);">Save Health Details</button>
+        <button type="submit" class="btn btn-primary" style="margin-top: var(--space-4);">Save Health Details</button>
       </form>
     </div>
   </div>
@@ -1875,307 +2056,150 @@ tr:hover td {
 
 
   <!-- Scripts -->
-  
-  
-  
+  <script src="/js/api.js"></script>
   <script>
-
-// theme.js
-// ═══════════════════════════════════════════════════════════════
-// POSHAARYA - Theme Manager
-// ═══════════════════════════════════════════════════════════════
-
-(function () {
-  'use strict';
-
-  const THEME_KEY = 'poshaarya-theme';
-
-  function getPreferredTheme() {
-    const stored = localStorage.getItem(THEME_KEY);
-    if (stored) return stored;
-    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-  }
-
-  function setTheme(theme) {
-    document.documentElement.setAttribute('data-theme', theme);
-    localStorage.setItem(THEME_KEY, theme);
-    const icon = document.getElementById('themeIcon');
-    if (icon) {
-      icon.textContent = theme === 'dark' ? '\u263E' : '\u2600';
+    function showMessage(msg, isError = false) {
+      const el = document.getElementById('statusMessage');
+      if (!el) return;
+      el.style.display = 'block';
+      el.style.background = isError ? 'rgba(239, 68, 68, 0.15)' : 'rgba(34, 197, 94, 0.15)';
+      el.style.border = isError ? '1px solid rgba(239, 68, 68, 0.4)' : '1px solid rgba(34, 197, 94, 0.4)';
+      el.style.color = isError ? '#ef4444' : '#22c55e';
+      el.textContent = msg;
+      setTimeout(() => { el.style.display = 'none'; }, 5000);
     }
-  }
 
-  function toggleTheme() {
-    const current = document.documentElement.getAttribute('data-theme') || 'light';
-    setTheme(current === 'dark' ? 'light' : 'dark');
-  }
+    async function loadProfileData() {
+      try {
+        const { data: { user } } = await api.getMe();
+        if (!user) return;
 
-  window.toggleTheme = toggleTheme;
+        const firstName = user.firstName || '';
+        const lastName = user.lastName || '';
+        const email = user.email || '';
+        const initial = (firstName.charAt(0) || 'U').toUpperCase();
 
-  document.addEventListener('DOMContentLoaded', function () {
-    setTheme(getPreferredTheme());
-  });
-})();
+        document.getElementById('navAvatarLetter').textContent = initial;
+        document.getElementById('menuAvatarLetter').textContent = initial;
+        document.getElementById('menuName').textContent = `${firstName} ${lastName}`.trim() || email;
+        document.getElementById('menuEmail').textContent = email;
 
-// helpers.js
-// ═══════════════════════════════════════════════════════════════
-// POSHAARYA - Utility Helpers
-// ═══════════════════════════════════════════════════════════════
+        document.getElementById('avatarLargeInitial').textContent = initial;
+        document.getElementById('profileCardName').textContent = `${firstName} ${lastName}`.trim() || email;
+        document.getElementById('profileCardEmail').textContent = email;
 
-(function () {
-  'use strict';
+        document.getElementById('firstName').value = firstName;
+        document.getElementById('lastName').value = lastName;
+        document.getElementById('email').value = email;
+        document.getElementById('phone').value = user.phoneNumber || '';
 
-  window.toggleDropdown = function (id) {
-    const menu = document.getElementById(id);
-    if (!menu) return;
-    menu.classList.toggle('active');
-    const closeHandler = function (e) {
-      if (!menu.contains(e.target) && !e.target.closest('.dropdown')) {
-        menu.classList.remove('active');
-        document.removeEventListener('click', closeHandler);
-      }
-    };
-    setTimeout(function () {
-      document.addEventListener('click', closeHandler);
-    }, 0);
-  };
-
-  window.toggleMobileNav = function () {
-    const links = document.getElementById('navLinks');
-    const toggle = document.getElementById('navToggle');
-    if (!links || !toggle) return;
-    links.classList.toggle('open');
-    toggle.classList.toggle('active');
-  };
-
-  window.togglePassword = function (id) {
-    const input = document.getElementById(id);
-    if (!input) return;
-    input.type = input.type === 'password' ? 'text' : 'password';
-  };
-
-  window.toggleFaq = function (el) {
-    if (!el) return;
-    el.classList.toggle('active');
-  };
-
-  window.formatNumber = function (num) {
-    if (num >= 1000000) return (num / 1000000).toFixed(1) + 'M';
-    if (num >= 1000) return (num / 1000).toFixed(1) + 'K';
-    return num.toString();
-  };
-
-  window.debounce = function (fn, delay) {
-    let timer;
-    return function () {
-      var args = arguments;
-      var context = this;
-      clearTimeout(timer);
-      timer = setTimeout(function () {
-        fn.apply(context, args);
-      }, delay);
-    };
-  };
-
-  window.throttle = function (fn, limit) {
-    let inThrottle = false;
-    return function () {
-      var args = arguments;
-      var context = this;
-      if (!inThrottle) {
-        fn.apply(context, args);
-        inThrottle = true;
-        setTimeout(function () { inThrottle = false; }, limit);
-      }
-    };
-  };
-
-  window.getToday = function () {
-    return new Date().toISOString().split('T')[0];
-  };
-
-  window.getWeekRange = function () {
-    const today = new Date();
-    const start = new Date(today);
-    start.setDate(today.getDate() - today.getDay());
-    const end = new Date(today);
-    end.setDate(today.getDate() + (6 - today.getDay()));
-    return {
-      start: start.toISOString().split('T')[0],
-      end: end.toISOString().split('T')[0],
-    };
-  };
-
-  window.getMonthRange = function () {
-    const now = new Date();
-    return {
-      start: new Date(now.getFullYear(), now.getMonth(), 1).toISOString().split('T')[0],
-      end: new Date(now.getFullYear(), now.getMonth() + 1, 0).toISOString().split('T')[0],
-    };
-  };
-})();
-
-// navbar.js
-// ═══════════════════════════════════════════════════════════════
-// POSHAARYA - Navbar Component
-// ═══════════════════════════════════════════════════════════════
-
-(function () {
-  'use strict';
-
-  var navbar = document.getElementById('navbar');
-
-  function handleScroll() {
-    if (!navbar) return;
-    if (window.scrollY > 20) {
-      navbar.classList.add('scrolled');
-    } else {
-      navbar.classList.remove('scrolled');
-    }
-  }
-
-  window.addEventListener('scroll', throttle(handleScroll, 100));
-  handleScroll();
-
-  document.addEventListener('click', function (e) {
-    var dropdowns = document.querySelectorAll('.dropdown-menu.active');
-    dropdowns.forEach(function (menu) {
-      if (!menu.contains(e.target) && !e.target.closest('.dropdown')) {
-        menu.classList.remove('active');
-      }
-    });
-  });
-})();
-
-// animations.js
-// ═══════════════════════════════════════════════════════════════
-// POSHAARYA - Animations & Interactions
-// ═══════════════════════════════════════════════════════════════
-
-(function () {
-  'use strict';
-
-  // ─── Counter Animation ───
-
-  function animateCounters() {
-    var counters = document.querySelectorAll('.counter');
-    counters.forEach(function (counter) {
-      var target = parseInt(counter.getAttribute('data-target'), 10);
-      if (!target) return;
-      var duration = 2000;
-      var start = parseInt(counter.textContent.replace(/\D/g, '')) || 0;
-      var startTime = null;
-
-      function update(timestamp) {
-        if (!startTime) startTime = timestamp;
-        var progress = Math.min((timestamp - startTime) / duration, 1);
-        var ease = 1 - Math.pow(1 - progress, 3);
-        var current = Math.floor(start + (target - start) * ease);
-        counter.textContent = current.toLocaleString();
-        if (progress < 1) {
-          requestAnimationFrame(update);
-        } else {
-          counter.textContent = target.toLocaleString();
-        }
-      }
-
-      requestAnimationFrame(update);
-    });
-  }
-
-  // ─── Intersection Observer for animations ───
-
-  function setupIntersectionObserver() {
-    var observer = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.style.opacity = '1';
-            entry.target.style.transform = 'translateY(0)';
-            observer.unobserve(entry.target);
+        if (user.profile) {
+          if (user.profile.dateOfBirth) {
+            const dob = new Date(user.profile.dateOfBirth).toISOString().split('T')[0];
+            document.getElementById('dateOfBirth').value = dob;
           }
+          if (user.profile.gender) {
+            document.getElementById('gender').value = user.profile.gender.toUpperCase();
+          }
+        }
+
+        if (user.fitnessProfile) {
+          if (user.fitnessProfile.currentHeightCm) document.getElementById('heightCm').value = user.fitnessProfile.currentHeightCm;
+          if (user.fitnessProfile.currentWeightKg) document.getElementById('currentWeightKg').value = user.fitnessProfile.currentWeightKg;
+          if (user.fitnessProfile.targetWeightKg) document.getElementById('targetWeightKg').value = user.fitnessProfile.targetWeightKg;
+          if (user.fitnessProfile.activityLevel) document.getElementById('activityLevel').value = user.fitnessProfile.activityLevel.toUpperCase();
+        }
+
+        if (user.healthProfile && user.healthProfile.medicalConditions) {
+          const mc = user.healthProfile.medicalConditions;
+          document.getElementById('medicalConditions').value = typeof mc === 'string' ? mc : JSON.stringify(mc);
+        }
+
+        const badge = document.getElementById('profileStatusBadge');
+        if (user.isProfileComplete === false) {
+          document.getElementById('incompleteProfileBanner').style.display = 'block';
+          if (badge) {
+            badge.style.display = 'inline-flex';
+            badge.className = 'profile-status-badge incomplete';
+            badge.innerHTML = '⚠️ Incomplete Profile';
+          }
+        } else {
+          document.getElementById('incompleteProfileBanner').style.display = 'none';
+          if (badge) {
+            badge.style.display = 'inline-flex';
+            badge.className = 'profile-status-badge complete';
+            badge.innerHTML = '✓ Profile Complete';
+          }
+        }
+      } catch (err) {
+        console.error('Failed to load profile details:', err);
+      }
+    }
+
+    document.getElementById('personalInfoForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        const firstName = document.getElementById('firstName').value.trim();
+        const lastName = document.getElementById('lastName').value.trim();
+        const dateOfBirth = document.getElementById('dateOfBirth').value;
+        const gender = document.getElementById('gender').value;
+
+        await api.updateProfile({
+          firstName,
+          lastName,
+          dateOfBirth,
+          gender
         });
-      },
-      { threshold: 0.1, rootMargin: '0px 0px -50px 0px' }
-    );
 
-    document.querySelectorAll('.feature-card, .step-card, .testimonial-card, .pricing-card').forEach(function (el) {
-      el.style.opacity = '0';
-      el.style.transform = 'translateY(30px)';
-      el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-      observer.observe(el);
-    });
-  }
-
-  // ─── Password Strength Indicator ───
-
-  function setupPasswordStrength() {
-    var passwordInput = document.getElementById('password');
-    var strengthFill = document.getElementById('strengthFill');
-    var strengthText = document.getElementById('strengthText');
-
-    if (!passwordInput || !strengthFill || !strengthText) return;
-
-    passwordInput.addEventListener('input', function () {
-      var val = passwordInput.value;
-      var score = 0;
-
-      if (val.length >= 8) score += 25;
-      if (val.length >= 12) score += 15;
-      if (/[A-Z]/.test(val)) score += 20;
-      if (/[a-z]/.test(val)) score += 10;
-      if (/[0-9]/.test(val)) score += 15;
-      if (/[^A-Za-z0-9]/.test(val)) score += 15;
-
-      var pct = Math.min(score, 100);
-      strengthFill.style.width = pct + '%';
-
-      if (pct < 30) {
-        strengthFill.style.background = '#ef4444';
-        strengthText.textContent = 'Weak';
-        strengthText.style.color = '#ef4444';
-      } else if (pct < 60) {
-        strengthFill.style.background = '#f59e0b';
-        strengthText.textContent = 'Medium';
-        strengthText.style.color = '#f59e0b';
-      } else if (pct < 85) {
-        strengthFill.style.background = '#22c55e';
-        strengthText.textContent = 'Strong';
-        strengthText.style.color = '#22c55e';
-      } else {
-        strengthFill.style.background = '#16a34a';
-        strengthText.textContent = 'Very Strong';
-        strengthText.style.color = '#16a34a';
+        showMessage('Personal information updated successfully!');
+        await loadProfileData();
+      } catch (err) {
+        showMessage(err.message || 'Failed to update personal info', true);
       }
     });
-  }
 
-  // ─── Smooth Scroll ───
+    document.getElementById('healthDetailsForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        const heightCm = parseFloat(document.getElementById('heightCm').value);
+        const currentWeightKg = parseFloat(document.getElementById('currentWeightKg').value);
+        const targetWeightKgVal = document.getElementById('targetWeightKg').value;
+        const targetWeightKg = targetWeightKgVal ? parseFloat(targetWeightKgVal) : null;
+        const activityLevel = document.getElementById('activityLevel').value;
+        const medicalConditions = document.getElementById('medicalConditions').value;
 
-  function setupSmoothScroll() {
-    document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
-      anchor.addEventListener('click', function (e) {
-        var target = document.querySelector(this.getAttribute('href'));
-        if (target) {
-          e.preventDefault();
-          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        await api.upsertFitnessProfile({
+          currentHeightCm: heightCm,
+          currentWeightKg,
+          targetWeightKg,
+          activityLevel
+        });
+
+        if (medicalConditions) {
+          await api.upsertHealthProfile({ medicalConditions });
         }
-      });
+
+        showMessage('Health & fitness details saved successfully!');
+        await loadProfileData();
+      } catch (err) {
+        showMessage(err.message || 'Failed to update health details', true);
+      }
     });
-  }
 
-  // ─── Initialize ───
+    document.addEventListener('DOMContentLoaded', loadProfileData);
 
-  document.addEventListener('DOMContentLoaded', function () {
-    animateCounters();
-    setupIntersectionObserver();
-    setupPasswordStrength();
-    setupSmoothScroll();
-  });
-})();
+    // Theme toggle
+    const themeBtn = document.getElementById('themeToggle');
+    if (themeBtn) {
+      themeBtn.addEventListener('click', () => {
+        const body = document.body;
+        const isLight = body.getAttribute('data-theme') === 'light';
+        body.setAttribute('data-theme', isLight ? 'dark' : 'light');
+        themeBtn.textContent = isLight ? '☾' : '☀';
+      });
+    }
 
-
-// avatar dropdown
+    // Avatar dropdown
     const avatarBtn = document.getElementById('avatarBtn');
     const avatarMenu = document.getElementById('avatarMenu');
     if (avatarBtn && avatarMenu) {

@@ -1776,7 +1776,7 @@ tr:hover td {
           <a href="/dashboard/analytics" class="nav-link">Analytics</a>
           <a href="/dashboard/food" class="nav-link">Food</a>
           <a href="/dashboard/exercise" class="nav-link">Exercise</a>
-          <a href="/dashboard/progress" class="nav-link">Progress</a>
+          <a href="/dashboard/weight" class="nav-link active">Progress</a>
         </div>
         <div class="nav-actions">
           <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">☾</button>
@@ -1784,16 +1784,16 @@ tr:hover td {
           <div class="avatar-wrap">
             <button class="avatar-btn" id="avatarBtn" aria-haspopup="true" aria-expanded="false"
               aria-label="Account menu">
-              R
+              <span id="navAvatarLetter">R</span>
               <span class="avatar-ping"></span>
             </button>
 
             <div class="avatar-menu glass" id="avatarMenu">
               <div class="avatar-menu-head">
-                <div class="avatar-btn" style="width:34px;height:34px;font-size:12.5px;">R</div>
+                <div class="avatar-btn" style="width:34px;height:34px;font-size:12.5px;"><span id="menuAvatarLetter">R</span></div>
                 <div>
-                  <div class="who-name">Riya Sharma</div>
-                  <div class="who-email">riya@poshaarya.app</div>
+                  <div class="who-name" id="menuName">User</div>
+                  <div class="who-email" id="menuEmail">user@poshaarya.app</div>
                 </div>
               </div>
 
@@ -2289,7 +2289,32 @@ document.addEventListener('DOMContentLoaded', function () {
 })();
 
 
-// avatar dropdown
+  <script src="/js/api.js"></script>
+  <script>
+    async function initPageUser() {
+      try {
+        const { data: { user } } = await api.getMe();
+        if (user && user.isProfileComplete === false) {
+          window.location.href = '/dashboard/profile';
+          return;
+        }
+        if (user) {
+          const firstName = user.firstName || 'User';
+          const initial = firstName.charAt(0).toUpperCase();
+          const navLet = document.getElementById('navAvatarLetter');
+          if (navLet) navLet.textContent = initial;
+          const menuLet = document.getElementById('menuAvatarLetter');
+          if (menuLet) menuLet.textContent = initial;
+          const menuName = document.getElementById('menuName');
+          if (menuName) menuName.textContent = `${firstName} ${user.lastName || ''}`.trim();
+          const menuEmail = document.getElementById('menuEmail');
+          if (menuEmail) menuEmail.textContent = user.email || '';
+        }
+      } catch(e) {}
+    }
+    document.addEventListener('DOMContentLoaded', initPageUser);
+
+    // avatar dropdown
     const avatarBtn = document.getElementById('avatarBtn');
     const avatarMenu = document.getElementById('avatarMenu');
     if (avatarBtn && avatarMenu) {
