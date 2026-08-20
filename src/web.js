@@ -22,7 +22,7 @@ router.get('/pricing', (req, res) => res.redirect('/#pricing'));
 
 // ─── Auth Pages ───────────────────────────────────────────
 router.get('/login', serveStatic('auth/login.html'));
-router.get('/signup', serveStatic('auth/signup.html'));
+router.get('/signup', serveStatic('auth/login.html')); // Unified auth page
 
 // Auth API endpoints remain the same
 router.post('/login', webAuthCtrl.login);

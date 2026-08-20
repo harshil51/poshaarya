@@ -624,6 +624,42 @@
       padding: var(--space-3) 0;
     }
 
+    .navbar.navbar-hidden {
+      transform: translateY(-100%);
+    }
+
+    /* Landing page dark background adjustments */
+    .navbar.navbar-dark-bg:not(.scrolled) .nav-link {
+      color: rgba(255, 255, 255, 0.8);
+    }
+    
+    .navbar.navbar-dark-bg:not(.scrolled) .nav-link:hover,
+    .navbar.navbar-dark-bg:not(.scrolled) .nav-link.active {
+      color: #ffffff;
+    }
+    
+    .navbar.navbar-dark-bg:not(.scrolled) .btn-ghost {
+      color: rgba(255, 255, 255, 0.9);
+    }
+    
+    .navbar.navbar-dark-bg:not(.scrolled) .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+    
+    .navbar.navbar-dark-bg:not(.scrolled) .nav-logo span {
+      background: none;
+      -webkit-text-fill-color: white;
+      color: white;
+    }
+    
+    .navbar.navbar-dark-bg:not(.scrolled) .nav-toggle span {
+      background: white;
+    }
+    
+    .navbar.navbar-dark-bg:not(.scrolled) .theme-icon {
+      color: white;
+    }
+
     [data-theme="dark"] .navbar.scrolled {
       background: rgba(15, 23, 42, 0.9);
     }
@@ -1757,7 +1793,7 @@
 
 <body>
   <!-- Navbar -->
-  <nav class="navbar" id="navbar">
+  <nav class="navbar navbar-dark-bg" id="navbar">
     <div class="nav-container">
       <a href="/" class="nav-logo">
         <div class="logo-icon">P</div>
@@ -2523,8 +2559,8 @@
 
       /* Footer */
       .footer {
-        background: var(--gray-900);
-        color: white;
+        background: var(--gray-50);
+        color: var(--gray-900);
         padding: 5rem 0 2rem;
       }
 
@@ -2533,12 +2569,12 @@
         grid-template-columns: 2fr 1fr 1fr 1fr 1.5fr;
         gap: var(--space-8);
         padding-bottom: var(--space-8);
-        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        border-bottom: 1px solid var(--gray-200);
       }
 
       .footer-desc {
         font-size: var(--text-sm);
-        color: var(--gray-400);
+        color: var(--gray-600);
         line-height: var(--leading-relaxed);
         margin-bottom: var(--space-6);
         max-width: 320px;
@@ -2553,11 +2589,11 @@
         width: 36px;
         height: 36px;
         border-radius: var(--radius-lg);
-        background: rgba(255, 255, 255, 0.1);
+        background: var(--gray-200);
         display: flex;
         align-items: center;
         justify-content: center;
-        color: var(--gray-400);
+        color: var(--gray-600);
         transition: all var(--transition-fast);
       }
 
@@ -2568,7 +2604,7 @@
       }
 
       .footer-col h4 {
-        color: white;
+        color: var(--gray-900);
         font-size: var(--text-sm);
         font-weight: 700;
         text-transform: uppercase;
@@ -2579,13 +2615,13 @@
       .footer-col a {
         display: block;
         font-size: var(--text-sm);
-        color: var(--gray-400);
+        color: var(--gray-600);
         margin-bottom: var(--space-3);
         transition: color var(--transition-fast);
       }
 
       .footer-col a:hover {
-        color: white;
+        color: var(--primary-600);
       }
 
       .newsletter-form {
@@ -2594,13 +2630,13 @@
       }
 
       .newsletter-form .form-input {
-        background: rgba(255, 255, 255, 0.1);
-        border: 1px solid rgba(255, 255, 255, 0.2);
-        color: white;
+        background: var(--white);
+        border: 1px solid var(--gray-200);
+        color: var(--gray-900);
       }
 
       .newsletter-form .form-input::placeholder {
-        color: var(--gray-500);
+        color: var(--gray-400);
       }
 
       .footer-bottom {
@@ -2618,12 +2654,12 @@
       }
 
       .footer-bottom-links a {
-        color: var(--gray-400);
+        color: var(--gray-600);
         transition: color var(--transition-fast);
       }
 
       .footer-bottom-links a:hover {
-        color: white;
+        color: var(--primary-600);
       }
 
       /* Responsive */
@@ -2660,6 +2696,10 @@
 
         .footer-grid {
           grid-template-columns: repeat(2, 1fr);
+        }
+
+        .footer-brand, .footer-newsletter {
+          grid-column: 1 / -1;
         }
 
         .stats-grid {
@@ -3014,7 +3054,7 @@
           <p class="section-desc">Join thousands of satisfied users transforming their health.</p>
         </div>
         <div class="testimonials-grid">
-          <div class="testimonial-card glass-card">
+          <div class="testimonial-card card">
             <div class="testimonial-stars">★★★★★</div>
             <p class="testimonial-text">"Finally an app that understands Indian food! The database is incredible - from
               my mom's dal to restaurant butter chicken, everything is there."</p>
@@ -3026,7 +3066,7 @@
               </div>
             </div>
           </div>
-          <div class="testimonial-card glass-card">
+          <div class="testimonial-card card">
             <div class="testimonial-stars">★★★★★</div>
             <p class="testimonial-text">"The macro tracking and meal planner are game-changers. I've been able to hit my
               protein goals consistently. Highly recommend for gym-goers!"</p>
@@ -3038,7 +3078,7 @@
               </div>
             </div>
           </div>
-          <div class="testimonial-card glass-card">
+          <div class="testimonial-card card">
             <div class="testimonial-stars">★★★★★</div>
             <p class="testimonial-text">"As a dietician, I recommend Poshaarya to all my clients. The detailed nutrition
               breakdown and reporting features are exactly what we needed."</p>
@@ -3115,7 +3155,7 @@
             <a href="/signup" class="btn btn-outline w-full">Get Started</a>
           </div>
 
-          <div class="pricing-card pricing-featured glass-card">
+          <div class="pricing-card pricing-featured card">
             <div class="pricing-popular">Most Popular</div>
             <div class="pricing-header">
               <h3>Premium</h3>
@@ -3166,7 +3206,7 @@
             <a href="/signup?plan=premium" class="btn btn-primary w-full">Start Free Trial</a>
           </div>
 
-          <div class="pricing-card glass-card">
+          <div class="pricing-card card">
             <div class="pricing-header">
               <h3>Family</h3>
               <div class="pricing-price">
@@ -3552,14 +3592,25 @@
       'use strict';
 
       var navbar = document.getElementById('navbar');
+      var lastScrollY = window.scrollY;
 
       function handleScroll() {
         if (!navbar) return;
-        if (window.scrollY > 20) {
+        var currentScrollY = window.scrollY;
+
+        if (currentScrollY > 20) {
           navbar.classList.add('scrolled');
         } else {
           navbar.classList.remove('scrolled');
         }
+
+        if (currentScrollY > lastScrollY && currentScrollY > 100) {
+          navbar.classList.add('navbar-hidden');
+        } else {
+          navbar.classList.remove('navbar-hidden');
+        }
+        
+        lastScrollY = currentScrollY;
       }
 
       window.addEventListener('scroll', throttle(handleScroll, 100));
@@ -3692,6 +3743,28 @@
         });
       }
 
+      // ─── Newsletter Form ───
+      function setupNewsletter() {
+        var form = document.getElementById('newsletterForm');
+        if (form) {
+          form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            var input = this.querySelector('input[type="email"]');
+            var btn = this.querySelector('button');
+            if (input && input.value) {
+              var originalText = btn.textContent;
+              btn.textContent = 'Subscribed!';
+              btn.style.background = '#16a34a';
+              input.value = '';
+              setTimeout(function() {
+                btn.textContent = originalText;
+                btn.style.background = '';
+              }, 3000);
+            }
+          });
+        }
+      }
+
       // ─── Initialize ───
 
       document.addEventListener('DOMContentLoaded', function () {
@@ -3699,6 +3772,7 @@
         setupIntersectionObserver();
         setupPasswordStrength();
         setupSmoothScroll();
+        setupNewsletter();
       });
     })();
 

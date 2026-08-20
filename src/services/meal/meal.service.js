@@ -104,9 +104,22 @@ class MealService {
         const carbs = itemData.carbs || 0;
         const fat = itemData.fat || 0;
 
+        let foodVersionId = itemData.foodVersionId || null;
+        let recipeVersionId = itemData.recipeVersionId || null;
+
+        if (itemData.foodId && !foodVersionId) {
+          const food = await prisma.food.findUnique({
+            where: { id: itemData.foodId },
+            include: { foodVersions: { orderBy: { version: 'desc' }, take: 1 } }
+          });
+          if (food && food.foodVersions.length > 0) {
+            foodVersionId = food.foodVersions[0].id;
+          }
+        }
+
         mealItemsData.push({
-          foodVersionId: itemData.foodVersionId || null,
-          recipeVersionId: itemData.recipeVersionId || null,
+          foodVersionId,
+          recipeVersionId,
           quantity: itemData.quantity || 1,
           unit: itemData.unit || 'g',
           calories,
@@ -180,16 +193,28 @@ class MealService {
       await prisma.mealItem.deleteMany({ where: { mealId } });
 
       if (data.items.length > 0) {
-        const newItems = data.items.map((item) => ({
-          mealId,
-          foodVersionId: item.foodVersionId || null,
-          recipeVersionId: item.recipeVersionId || null,
-          quantity: item.quantity || 1,
-          unit: item.unit || 'g',
-          calories: item.calories || 0,
-          protein: item.protein || 0,
-          carbs: item.carbs || 0,
-          fat: item.fat || 0,
+        const newItems = await Promise.all(data.items.map(async (item) => {
+          let foodVersionId = item.foodVersionId || null;
+          if (item.foodId && !foodVersionId) {
+            const food = await prisma.food.findUnique({
+              where: { id: item.foodId },
+              include: { foodVersions: { orderBy: { version: 'desc' }, take: 1 } }
+            });
+            if (food && food.foodVersions.length > 0) {
+              foodVersionId = food.foodVersions[0].id;
+            }
+          }
+          return {
+            mealId,
+            foodVersionId,
+            recipeVersionId: item.recipeVersionId || null,
+            quantity: item.quantity || 1,
+            unit: item.unit || 'g',
+            calories: item.calories || 0,
+            protein: item.protein || 0,
+            carbs: item.carbs || 0,
+            fat: item.fat || 0,
+          };
         }));
 
         await prisma.mealItem.createMany({ data: newItems });
@@ -252,10 +277,21 @@ class MealService {
       throw new NotFoundError('Meal not found');
     }
 
+    let foodVersionId = data.foodVersionId || null;
+    if (data.foodId && !foodVersionId) {
+      const food = await prisma.food.findUnique({
+        where: { id: data.foodId },
+        include: { foodVersions: { orderBy: { version: 'desc' }, take: 1 } }
+      });
+      if (food && food.foodVersions.length > 0) {
+        foodVersionId = food.foodVersions[0].id;
+      }
+    }
+
     const item = await prisma.mealItem.create({
       data: {
         mealId,
-        foodVersionId: data.foodVersionId || null,
+        foodVersionId,
         recipeVersionId: data.recipeVersionId || null,
         quantity: data.quantity || 1,
         unit: data.unit || 'g',

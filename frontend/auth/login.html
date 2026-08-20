@@ -1958,6 +1958,96 @@
     <style>
       @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap');
 
+      /* ══════════════════════════════════════════════════════
+         AUTH PAGE — DESIGN TOKENS & BASE
+      ══════════════════════════════════════════════════════ */
+      
+      /* ══════════════════════════════════════════════════════
+         AUTH TOP HEADER & BACK TO HOME
+      ══════════════════════════════════════════════════════ */
+      .auth-top-header {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 72px;
+        z-index: 20;
+        display: flex;
+        align-items: center;
+        padding: 0 2rem;
+        background: rgba(4, 35, 28, 0.45);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border-bottom: 1px solid rgba(246, 241, 228, 0.12);
+      }
+
+      .auth-header-container {
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .auth-header-logo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+        color: var(--ap-cream);
+        font-family: 'Fraunces', var(--font-heading, serif);
+        font-weight: 600;
+        font-size: 1.35rem;
+        letter-spacing: -0.01em;
+      }
+
+      .auth-header-logo .logo-icon {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        background: linear-gradient(135deg, var(--ap-gold-soft), var(--ap-gold));
+        color: #1c1204;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 1.15rem;
+        box-shadow: 0 4px 14px rgba(217, 166, 44, 0.35);
+      }
+
+      .auth-back-home-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 18px;
+        border-radius: 100px;
+        background: rgba(246, 241, 228, 0.08);
+        border: 1px solid rgba(246, 241, 228, 0.2);
+        color: var(--ap-cream);
+        text-decoration: none;
+        font-size: 0.875rem;
+        font-weight: 500;
+        transition: all 0.25s ease;
+        backdrop-filter: blur(8px);
+      }
+
+      .auth-back-home-btn:hover {
+        background: rgba(246, 241, 228, 0.16);
+        border-color: var(--ap-gold-soft);
+        color: var(--ap-gold-soft);
+        box-shadow: 0 4px 16px rgba(217, 166, 44, 0.2);
+        transform: translateX(-3px);
+      }
+
+      .auth-back-home-btn svg {
+        transition: transform 0.25s ease;
+      }
+
+      .auth-back-home-btn:hover svg {
+        transform: translateX(-3px);
+      }
+
       .auth-page {
         --ap-bg-1: #04231c;
         --ap-bg-2: #0b3b2d;
@@ -1971,19 +2061,27 @@
         --ap-glass-strong: rgba(246, 241, 228, 0.12);
         --ap-glass-border: rgba(246, 241, 228, 0.22);
 
-        min-height: 100vh;
+        /* Layout */
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
         display: flex;
         align-items: center;
         justify-content: center;
-        padding: 7rem 2rem 4rem;
-        position: relative;
         overflow: hidden;
+
+        /* Background */
         background:
           radial-gradient(60% 50% at 18% 12%, rgba(217, 166, 44, 0.16), transparent 60%),
           radial-gradient(55% 45% at 85% 80%, rgba(63, 224, 165, 0.14), transparent 60%),
           linear-gradient(160deg, var(--ap-bg-1) 0%, var(--ap-bg-2) 55%, var(--ap-bg-3) 100%);
       }
 
+      /* Stop body/html from scrolling on auth pages */
+      html, body { margin: 0; width: 100%; height: 100%; overflow: hidden !important; }
+
+      /* ── Ambient orbs ── */
       .ap-orb {
         position: absolute;
         border-radius: 50%;
@@ -1991,446 +2089,1009 @@
         opacity: 0.55;
         pointer-events: none;
       }
-
       .ap-orb-gold {
-        width: 420px;
-        height: 420px;
-        top: -140px;
-        right: -120px;
+        width: 420px; height: 420px;
+        top: -140px; right: -120px;
         background: radial-gradient(circle at 35% 35%, var(--ap-gold-soft), var(--ap-gold) 70%, transparent 100%);
         animation: ap-drift-a 16s ease-in-out infinite;
       }
-
       .ap-orb-mint {
-        width: 380px;
-        height: 380px;
-        bottom: -160px;
-        left: -120px;
+        width: 380px; height: 380px;
+        bottom: -160px; left: -120px;
         background: radial-gradient(circle at 40% 40%, var(--ap-mint-soft), var(--ap-mint) 70%, transparent 100%);
         animation: ap-drift-b 18s ease-in-out infinite;
       }
-
       @keyframes ap-drift-a {
-
-        0%,
-        100% {
-          transform: translate(0, 0) scale(1);
-        }
-
-        50% {
-          transform: translate(-24px, 26px) scale(1.06);
-        }
+        0%, 100% { transform: translate(0, 0) scale(1); }
+        50%       { transform: translate(-24px, 26px) scale(1.06); }
       }
-
       @keyframes ap-drift-b {
-
-        0%,
-        100% {
-          transform: translate(0, 0) scale(1);
-        }
-
-        50% {
-          transform: translate(20px, -22px) scale(1.05);
-        }
+        0%, 100% { transform: translate(0, 0) scale(1); }
+        50%       { transform: translate(20px, -22px) scale(1.05); }
       }
 
-      .auth-container {
+      /* ── Auth Scene (centered column) ── */
+      .auth-scene {
         width: 100%;
-        max-width: 420px;
+        max-width: 440px;
+        padding: 0 16px;
+        box-sizing: border-box;
         position: relative;
         z-index: 1;
-        perspective: 1400px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0;
       }
 
+      /* ── Spinning logo orb ── */
       .ap-signature {
         position: relative;
-        width: 88px;
-        height: 88px;
-        margin: 0 auto var(--space-6);
+        width: 72px; height: 72px;
+        margin-bottom: 20px;
+        flex-shrink: 0;
       }
-
       .ap-signature-orb {
-        width: 100%;
-        height: 100%;
+        width: 100%; height: 100%;
         animation: ap-spin 14s linear infinite;
-        transform-style: preserve-3d;
-        filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.35));
+        filter: drop-shadow(0 8px 16px rgba(0,0,0,0.35));
       }
-
       @keyframes ap-spin {
-        0% {
-          transform: rotateY(0deg) rotateX(8deg);
-        }
+        0%   { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+      .ap-ring { fill: none; stroke-linecap: round; }
 
-        100% {
-          transform: rotateY(360deg) rotateX(8deg);
-        }
+      /* Hide global navigation/footer elements on auth page */
+      .navbar, .footer {
+        display: none !important;
       }
 
-      .ap-ring {
-        fill: none;
-        stroke-linecap: round;
-      }
-
-      .ap-stack {
+      /* ── Card stage (viewport for sliding panels) ── */
+      .auth-stage {
+        width: 100%;
         position: relative;
-      }
-
-      .ap-sheet {
-        position: absolute;
-        inset: 0;
-        border-radius: var(--radius-2xl);
-        background: var(--ap-glass);
-        border: 1px solid var(--ap-glass-border);
-        backdrop-filter: blur(10px);
-        -webkit-backdrop-filter: blur(10px);
-      }
-
-      .ap-sheet-1 {
-        transform: translate3d(0, 14px, -40px) rotate(-2.5deg);
-      }
-
-      .ap-sheet-2 {
-        transform: translate3d(0, 8px, -20px) rotate(1.6deg);
-      }
-
-      .auth-card {
-        position: relative;
-        padding: var(--space-8);
-        background: var(--ap-glass-strong);
-        border: 1px solid var(--ap-glass-border);
-        border-radius: var(--radius-2xl);
-        backdrop-filter: blur(22px);
-        -webkit-backdrop-filter: blur(22px);
+        overflow: hidden;
+        border-radius: var(--radius-2xl, 1.25rem);
+        height: 560px;
+        max-height: calc(100dvh - 120px);
         box-shadow:
           0 30px 60px -20px rgba(2, 15, 10, 0.65),
-          inset 0 1px 0 rgba(255, 255, 255, 0.15);
-        transform-style: preserve-3d;
-        transition: transform 120ms ease-out;
-        will-change: transform;
+          inset 0 1px 0 rgba(255,255,255,0.15);
       }
 
-      .auth-card::before {
+      /* glowing gradient border */
+      .auth-stage::before {
         content: '';
         position: absolute;
         inset: 0;
-        border-radius: var(--radius-2xl);
+        border-radius: inherit;
         padding: 1px;
-        background: linear-gradient(135deg, rgba(240, 207, 122, 0.5), transparent 40%, rgba(63, 224, 165, 0.35));
+        background: linear-gradient(135deg, rgba(240,207,122,0.5), transparent 40%, rgba(63,224,165,0.35));
         -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
         mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
         -webkit-mask-composite: xor;
         mask-composite: exclude;
         pointer-events: none;
+        z-index: 2;
       }
 
+      /* ── Decorative backing sheets (fanned cards) ── */
+      .ap-stack {
+        position: relative;
+        width: 100%;
+      }
+      .ap-sheet {
+        position: absolute;
+        inset: 0;
+        border-radius: var(--radius-2xl, 1.25rem);
+        background: var(--ap-glass);
+        border: 1px solid var(--ap-glass-border);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+      }
+      .ap-sheet-1 { transform: rotate(-2deg) translateY(10px); }
+      .ap-sheet-2 { transform: rotate(1.4deg) translateY(6px); }
+
+      /* ── Slider track ── */
+      /* Contains 3 panels: signup(0) → success(1) → login(2) */
+      .auth-slider {
+        display: flex;
+        width: 300%; /* 3 panels, each = 33.333% */
+        height: 100%;
+        transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+        will-change: transform;
+        background: var(--ap-glass-strong);
+        backdrop-filter: blur(22px);
+        -webkit-backdrop-filter: blur(22px);
+        border-radius: var(--radius-2xl, 1.25rem);
+      }
+      /* State classes drive the slide */
+      .auth-slider.at-signup  { transform: translateX(0%); }
+      .auth-slider.at-success { transform: translateX(-33.3333%); }
+      .auth-slider.at-login   { transform: translateX(-66.6667%); }
+
+      /* ── Each panel ── */
+      .auth-panel {
+        width: 33.3333%;
+        flex-shrink: 0;
+        height: 100%;
+        padding: 32px;
+        box-sizing: border-box;
+        overflow-y: auto;
+        overflow-x: hidden;
+        /* Custom scrollbar */
+        scrollbar-width: thin;
+        scrollbar-color: rgba(246,241,228,0.2) transparent;
+      }
+      .auth-panel::-webkit-scrollbar { width: 4px; }
+      .auth-panel::-webkit-scrollbar-track { background: transparent; }
+      .auth-panel::-webkit-scrollbar-thumb { background: rgba(246,241,228,0.2); border-radius: 4px; }
+
+      /* ── Auth card header ── */
       .auth-header {
         text-align: center;
-        margin-bottom: var(--space-8);
+        margin-bottom: 24px;
         display: flex;
         flex-direction: column;
         align-items: center;
+        gap: 6px;
       }
 
       .auth-page .nav-logo {
         color: var(--ap-cream);
+        margin-bottom: 16px;
       }
-
       .auth-page .nav-logo .logo-icon {
         background: linear-gradient(135deg, var(--ap-gold-soft), var(--ap-gold));
-        box-shadow: 0 6px 16px rgba(217, 166, 44, 0.4);
+        box-shadow: 0 6px 16px rgba(217,166,44,0.4);
       }
 
       .auth-title {
         font-family: 'Fraunces', var(--font-heading);
-        font-size: var(--text-3xl);
+        font-size: 1.625rem;
         font-weight: 600;
-        margin-bottom: var(--space-2);
+        margin: 0;
         color: var(--ap-cream);
         letter-spacing: -0.01em;
       }
-
       .auth-subtitle {
-        font-size: var(--text-sm);
-        color: rgba(246, 241, 228, 0.6);
+        font-size: 0.875rem;
+        color: rgba(246,241,228,0.6);
+        margin: 0;
       }
 
+      /* ── Form elements ── */
       .auth-form {
         display: flex;
         flex-direction: column;
-        gap: var(--space-5);
+        gap: 16px;
       }
 
-      .auth-page .form-label {
-        color: rgba(246, 241, 228, 0.85);
-      }
-
+      .auth-page .form-label { color: rgba(246,241,228,0.85); }
       .auth-page .form-input {
         background: rgba(4, 20, 16, 0.35);
-        border: 1.5px solid rgba(246, 241, 228, 0.16);
+        border: 1.5px solid rgba(246,241,228,0.16);
         color: var(--ap-cream);
       }
-
-      .auth-page .form-input::placeholder {
-        color: rgba(246, 241, 228, 0.35);
-      }
-
+      .auth-page .form-input::placeholder { color: rgba(246,241,228,0.35); }
       .auth-page .form-input:focus {
         border-color: var(--ap-gold);
-        box-shadow: 0 0 0 3px rgba(217, 166, 44, 0.2);
-        background: rgba(4, 20, 16, 0.5);
+        box-shadow: 0 0 0 3px rgba(217,166,44,0.2);
+        background: rgba(4,20,16,0.5);
       }
 
-      .password-input-wrapper {
+      /* Input with icon shell */
+      .input-shell {
         position: relative;
+        display: flex;
+        align-items: center;
       }
-
-      .password-input-wrapper .form-input {
-        padding-right: 3rem;
+      .input-shell .input-icon {
+        position: absolute;
+        left: 0.875rem;
+        width: 15px; height: 15px;
+        stroke: rgba(246,241,228,0.35);
+        pointer-events: none;
+        flex-shrink: 0;
       }
+      .input-shell .form-input { padding-left: 2.6rem; padding-right: 0.875rem; }
+      .input-shell .password-toggle { position: absolute; right: 0.75rem; }
+      .input-shell.is-invalid .form-input { border-color: #e58a7a !important; box-shadow: 0 0 0 3px rgba(229,138,122,0.12) !important; }
+      .input-shell.is-valid .form-input { border-color: var(--ap-mint) !important; }
 
+      /* Password wrapper (login – no icon) */
+      .password-input-wrapper { position: relative; }
+      .password-input-wrapper .form-input { padding-right: 3rem; }
+
+      /* Password toggle button */
       .password-toggle {
         position: absolute;
-        right: 0.75rem;
-        top: 50%;
+        right: 0.75rem; top: 50%;
         transform: translateY(-50%);
-        color: rgba(246, 241, 228, 0.45);
-        transition: color var(--transition-fast);
+        color: rgba(246,241,228,0.45);
+        transition: color var(--transition-fast, 0.15s);
         padding: 4px;
       }
+      .password-toggle:hover { color: var(--ap-cream); }
 
-      .password-toggle:hover {
-        color: var(--ap-cream);
-      }
+      /* Field message */
+      .field-msg { font-size: 11px; margin-top: 3px; min-height: 14px; display: block; }
+      .field-msg.error   { color: #e58a7a; }
+      .field-msg.success { color: var(--ap-mint-soft); }
 
+      /* Two-column name row */
+      .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+      /* Password strength */
+      .password-strength { margin-top: 6px; display: flex; flex-direction: column; gap: 3px; }
+      .strength-bar { height: 3px; background: rgba(246,241,228,0.12); border-radius: 2px; overflow: hidden; }
+      .strength-fill { height: 100%; width: 0; transition: width 0.3s ease, background 0.3s ease; border-radius: 2px; }
+      .strength-text { font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; min-height: 13px; color: rgba(246,241,228,0.55); }
+
+      /* Terms row */
+      .terms-row { display: flex !important; flex-direction: row !important; align-items: center !important; gap: 10px !important; }
+      .terms-row input[type="checkbox"] { width: 15px; height: 15px; accent-color: var(--ap-gold); flex-shrink: 0; }
+      .terms-row label { font-size: 12.5px; cursor: pointer; color: rgba(246,241,228,0.7); margin: 0; }
+      .terms-row a { color: var(--ap-gold-soft); font-weight: 500; text-decoration: underline; }
+
+      /* Auth CTA buttons */
       .auth-page .btn-primary {
         background: linear-gradient(135deg, var(--ap-gold-soft) 0%, var(--ap-gold) 100%);
         color: #1c1204;
-        box-shadow: 0 10px 24px -6px rgba(217, 166, 44, 0.55);
+        box-shadow: 0 10px 24px -6px rgba(217,166,44,0.55);
       }
-
       .auth-page .btn-primary:hover {
-        box-shadow: 0 12px 28px -6px rgba(217, 166, 44, 0.7);
-      }
-
-      .auth-divider {
-        display: flex;
-        align-items: center;
-        gap: var(--space-4);
-        margin: var(--space-6) 0;
-        color: rgba(246, 241, 228, 0.4);
-        font-size: var(--text-sm);
-      }
-
-      .auth-divider::before,
-      .auth-divider::after {
-        content: '';
-        flex: 1;
-        height: 1px;
-        background: rgba(246, 241, 228, 0.16);
-      }
-
-      .auth-social {
-        display: flex;
-        gap: var(--space-3);
-      }
-
-      .social-btn {
-        padding: 0.75rem;
-        font-size: var(--text-sm);
-        flex: 1;
-        border: 1.5px solid rgba(246, 241, 228, 0.2);
-        color: var(--ap-cream);
-        border-radius: var(--radius-lg);
-        transition: all var(--transition-fast);
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: var(--space-2);
-      }
-
-      .social-btn:hover {
-        background: rgba(246, 241, 228, 0.08);
-        border-color: rgba(246, 241, 228, 0.35);
+        box-shadow: 0 12px 28px -6px rgba(217,166,44,0.7);
         transform: translateY(-1px);
       }
 
+      /* Divider */
+      .auth-divider {
+        display: flex; align-items: center; gap: 12px;
+        margin: 18px 0;
+        color: rgba(246,241,228,0.4); font-size: 0.8125rem;
+      }
+      .auth-divider::before, .auth-divider::after {
+        content: ''; flex: 1; height: 1px;
+        background: rgba(246,241,228,0.16);
+      }
+
+      /* Social buttons */
+      .auth-social { display: flex; gap: 10px; }
+      .social-btn {
+        padding: 0.65rem;
+        font-size: 0.8125rem;
+        flex: 1;
+        border: 1.5px solid rgba(246,241,228,0.2);
+        color: var(--ap-cream);
+        border-radius: var(--radius-lg, 0.75rem);
+        transition: all 0.15s ease;
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      }
+      .social-btn:hover {
+        background: rgba(246,241,228,0.08);
+        border-color: rgba(246,241,228,0.35);
+        transform: translateY(-1px);
+      }
+
+      /* Footer link */
       .auth-footer-text {
         text-align: center;
-        font-size: var(--text-sm);
-        color: rgba(246, 241, 228, 0.55);
-        margin-top: var(--space-6);
+        font-size: 0.8125rem;
+        color: rgba(246,241,228,0.55);
+        margin-top: 18px;
+      }
+      .auth-footer-text a { color: var(--ap-gold-soft); font-weight: 600; }
+
+      /* Error alert */
+      .auth-error {
+        background: rgba(229,138,122,0.12);
+        border: 1px solid rgba(229,138,122,0.3);
+        color: #f0b0a0;
+        border-radius: 8px;
+        padding: 10px 14px;
+        font-size: 0.875rem;
+        display: none;
+        margin-bottom: 4px;
+      }
+      .auth-error.visible { display: block; }
+
+      /* ══════════════════════════════════════════════════════
+         REGISTRATION SUCCESS PANEL
+      ══════════════════════════════════════════════════════ */
+      .success-panel {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        min-height: 340px;
+        gap: 20px;
+        padding: 40px 32px;
       }
 
-      .auth-footer-text a {
-        color: var(--ap-gold-soft);
+      /* Animated check ring */
+      .success-ring {
+        position: relative;
+        width: 80px; height: 80px;
+        flex-shrink: 0;
+      }
+      .success-ring svg {
+        width: 80px; height: 80px;
+      }
+      /* Circle draw animation */
+      @keyframes drawCircle {
+        from { stroke-dashoffset: 251; }
+        to   { stroke-dashoffset: 0; }
+      }
+      @keyframes drawCheck {
+        from { stroke-dashoffset: 40; }
+        to   { stroke-dashoffset: 0; }
+      }
+      @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(12px); }
+        to   { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes pulseGlow {
+        0%, 100% { filter: drop-shadow(0 0 8px rgba(63,224,165,0.4)); }
+        50%       { filter: drop-shadow(0 0 20px rgba(63,224,165,0.7)); }
       }
 
-      .auth-page .form-group[style] label,
-      .auth-page .text-sm {
-        color: rgba(246, 241, 228, 0.7);
+      .success-ring .ring-bg {
+        stroke: rgba(63,224,165,0.15);
+        stroke-dasharray: 251;
+        stroke-dashoffset: 0;
+      }
+      .success-ring .ring-fill {
+        stroke: var(--ap-mint);
+        stroke-dasharray: 251;
+        stroke-dashoffset: 251;
+        stroke-linecap: round;
+        transform: rotate(-90deg);
+        transform-origin: 50% 50%;
+      }
+      .success-ring .check-mark {
+        stroke: var(--ap-mint);
+        stroke-dasharray: 40;
+        stroke-dashoffset: 40;
+        stroke-linecap: round;
+        stroke-linejoin: round;
       }
 
-      .auth-page a[href="/forgot-password"] {
-        color: var(--ap-gold-soft) !important;
+      /* Active state triggers animations */
+      .success-ring.animate .ring-fill {
+        animation: drawCircle 0.6s ease forwards;
+      }
+      .success-ring.animate .check-mark {
+        animation: drawCheck 0.4s 0.5s ease forwards;
+      }
+      .success-ring.animate {
+        animation: pulseGlow 2s 0.9s ease-in-out infinite;
       }
 
-      @media (prefers-reduced-motion: reduce) {
+      .success-title {
+        font-family: 'Fraunces', var(--font-heading);
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: var(--ap-cream);
+        margin: 0;
+        animation: fadeInUp 0.5s 0.8s both;
+      }
+      .success-message {
+        font-size: 0.875rem;
+        color: rgba(246,241,228,0.65);
+        margin: 0;
+        line-height: 1.6;
+        animation: fadeInUp 0.5s 1s both;
+      }
+      .success-redirect-hint {
+        font-size: 0.8125rem;
+        color: rgba(63,224,165,0.7);
+        animation: fadeInUp 0.5s 1.2s both;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .success-redirect-hint::before {
+        content: '';
+        width: 6px; height: 6px;
+        border-radius: 50%;
+        background: var(--ap-mint);
+        animation: pulseGlow 1s ease-in-out infinite;
+      }
 
-        .ap-orb,
-        .ap-signature-orb {
-          animation: none;
-        }
+      /* ══════════════════════════════════════════════════════
+         RESPONSIVE
+      ══════════════════════════════════════════════════════ */
 
-        .auth-card {
-          transition: none;
-        }
+      
+      @media (max-width: 600px) {
+        .auth-top-header { padding: 0 1rem; height: 60px; }
+        .auth-header-logo { font-size: 1.15rem; gap: 8px; }
+        .auth-header-logo .logo-icon { width: 32px; height: 32px; font-size: 1rem; }
+        .auth-back-home-btn { padding: 6px 12px; font-size: 0.8125rem; gap: 6px; }
+      }
+      @media (max-width: 380px) {
+        .auth-back-home-btn span { display: none; }
+        .auth-back-home-btn { padding: 8px; border-radius: 50%; }
+      }
+
+      /* Compact layout for small viewports */
+      @media (max-height: 700px) {
+        .ap-signature { width: 56px; height: 56px; margin-bottom: 12px; }
+        .auth-stage { height: 480px; max-height: calc(100dvh - 80px); }
+        .auth-panel { padding: 22px 24px; }
+        .auth-header { margin-bottom: 16px; gap: 4px; }
+        .auth-title { font-size: 1.375rem; }
+        .auth-form { gap: 11px; }
+        .auth-divider { margin: 12px 0; }
+        .success-panel { min-height: 240px; padding: 24px 20px; gap: 12px; }
+        .success-ring { width: 60px; height: 60px; }
+        .success-ring svg { width: 60px; height: 60px; }
+      }
+
+      @media (max-height: 600px) {
+        .ap-signature { display: none; }
+        .auth-stage { height: 420px; max-height: calc(100dvh - 30px); }
+        .auth-panel { padding: 18px 20px; }
+        .auth-header { margin-bottom: 12px; }
+        .auth-form { gap: 9px; }
+        .form-row { gap: 10px; }
       }
 
       @media (max-width: 480px) {
-        .auth-page {
-          padding: 6rem 1rem 3rem;
-        }
+        .auth-scene { max-width: 100%; padding: 0 12px; }
+        .auth-stage { height: 530px; max-height: calc(100dvh - 90px); }
+        .auth-panel { padding: 22px 20px; }
+        .form-row { grid-template-columns: 1fr; gap: 11px; }
+        .auth-title { font-size: 1.375rem; }
+        .ap-signature { width: 60px; height: 60px; margin-bottom: 12px; }
+      }
 
-        .auth-card {
-          padding: var(--space-6);
-        }
+      @media (max-width: 360px) {
+        .auth-panel { padding: 18px 14px; }
+        .auth-title { font-size: 1.25rem; }
+      }
 
-        .auth-title {
-          font-size: var(--text-2xl);
-        }
+      /* Reduced motion */
+      @media (prefers-reduced-motion: reduce) {
+        .auth-slider { transition: none; }
+        .ap-orb, .ap-signature-orb { animation: none; }
+        .success-ring .ring-fill, .success-ring .check-mark, .success-ring { animation: none; }
+        .success-ring .ring-fill { stroke-dashoffset: 0; }
+        .success-ring .check-mark { stroke-dashoffset: 0; }
+        .success-title, .success-message, .success-redirect-hint { animation: none; }
       }
     </style>
 
-    <div class="auth-page">
+    <!-- ══ AUTH PAGE ══════════════════════════════════════════════════ -->
+    <div class="auth-page" id="authPage">
+    <!-- Top Navigation Header -->
+    <header class="auth-top-header">
+      <div class="auth-header-container">
+        <a href="/" class="auth-header-logo">
+          <div class="logo-icon">P</div>
+          <span>Poshaarya</span>
+        </a>
+        <a href="/" class="auth-back-home-btn" title="Back to Home">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 12H5M12 19l-7-7 7-7"/>
+          </svg>
+          <span>Back to Home</span>
+        </a>
+      </div>
+    </header>
+
       <div class="ap-orb ap-orb-gold"></div>
       <div class="ap-orb ap-orb-mint"></div>
 
-      <div class="auth-container">
+      <div class="auth-scene">
+
+        <!-- Spinning logo badge -->
         <div class="ap-signature" aria-hidden="true">
           <svg class="ap-signature-orb" viewBox="0 0 100 100">
-            <circle class="ap-ring" cx="50" cy="50" r="42" stroke="rgba(246,241,228,0.14)" stroke-width="3" />
-            <circle class="ap-ring" cx="50" cy="50" r="42" stroke="#d9a62c" stroke-width="3" stroke-dasharray="264"
-              stroke-dashoffset="86" />
-            <circle class="ap-ring" cx="50" cy="50" r="31" stroke="rgba(246,241,228,0.14)" stroke-width="3" />
-            <circle class="ap-ring" cx="50" cy="50" r="31" stroke="#3fe0a5" stroke-width="3" stroke-dasharray="195"
-              stroke-dashoffset="120" />
-            <circle class="ap-ring" cx="50" cy="50" r="20" stroke="rgba(246,241,228,0.14)" stroke-width="3" />
-            <circle class="ap-ring" cx="50" cy="50" r="20" stroke="#f6f1e4" stroke-width="3" stroke-dasharray="126"
-              stroke-dashoffset="40" />
-            <circle cx="50" cy="50" r="6" fill="#f6f1e4" />
+            <circle class="ap-ring" cx="50" cy="50" r="42" stroke="rgba(246,241,228,0.14)" stroke-width="3"/>
+            <circle class="ap-ring" cx="50" cy="50" r="42" stroke="#d9a62c" stroke-width="3" stroke-dasharray="264" stroke-dashoffset="86"/>
+            <circle class="ap-ring" cx="50" cy="50" r="31" stroke="rgba(246,241,228,0.14)" stroke-width="3"/>
+            <circle class="ap-ring" cx="50" cy="50" r="31" stroke="#3fe0a5" stroke-width="3" stroke-dasharray="195" stroke-dashoffset="120"/>
+            <circle class="ap-ring" cx="50" cy="50" r="20" stroke="rgba(246,241,228,0.14)" stroke-width="3"/>
+            <circle class="ap-ring" cx="50" cy="50" r="20" stroke="#f6f1e4" stroke-width="3" stroke-dasharray="126" stroke-dashoffset="40"/>
+            <circle cx="50" cy="50" r="6" fill="#f6f1e4"/>
           </svg>
         </div>
 
-        <div class="ap-stack">
+        <!-- Card stage with decorative sheets -->
+        <div class="ap-stack" style="width:100%;">
           <div class="ap-sheet ap-sheet-1"></div>
           <div class="ap-sheet ap-sheet-2"></div>
 
-          <div class="auth-card" id="authCard">
-            <div class="auth-header">
-              <a href="/" class="nav-logo" style="margin-bottom: var(--space-6);">
-                <div class="logo-icon">P</div>
-                <span>Poshaarya</span>
-              </a>
-              <h1 class="auth-title">Welcome back</h1>
-              <p class="auth-subtitle">Sign in to continue your wellness journey</p>
-            </div>
+          <div class="auth-stage">
+            <!-- Slider: 3 panels — signup (0) | success (1) | login (2) -->
+            <div class="auth-slider at-login" id="authSlider">
 
-            <div id="errorAlert" class="alert alert-danger" style="display: none;"></div>
-
-            <form id="authForm" class="auth-form" novalidate>
-              <div class="form-group">
-                <label class="form-label" for="email">Email address</label>
-                <input type="email" id="email" name="email" class="form-input" placeholder="you@example.com" required
-                  autocomplete="email">
-              </div>
-
-              <div class="form-group">
-                <div style="display: flex; justify-content: space-between; align-items: center;">
-                  <label class="form-label" for="password">Password</label>
-                  <a href="/forgot-password" class="text-sm">Forgot password?</a>
+              <!-- ══ PANEL 0: SIGNUP ══════════════════════════════════ -->
+              <div class="auth-panel" id="signupPanel">
+                <div class="auth-header">
+                  
+                  <h1 class="auth-title">Create your account</h1>
+                  <p class="auth-subtitle">Start your wellness journey today</p>
                 </div>
-                <div class="password-input-wrapper">
-                  <input type="password" id="password" name="password" class="form-input"
-                    placeholder="Enter your password" required autocomplete="current-password">
-                  <button type="button" class="password-toggle" onclick="togglePassword('password')">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
-                      <circle cx="12" cy="12" r="3" />
+
+                <form class="auth-form" action="/signup" method="POST" novalidate id="signupForm">
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label class="form-label" for="signupFirstName">First name</label>
+                      <div class="input-shell" id="firstNameShell">
+                        <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+                        </svg>
+                        <input type="text" id="signupFirstName" name="firstName" class="form-input" placeholder="John" autocomplete="given-name" required>
+                      </div>
+                      <span class="field-msg" id="firstNameMsg"></span>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" for="signupLastName">Last name</label>
+                      <div class="input-shell" id="lastNameShell">
+                        <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+                        </svg>
+                        <input type="text" id="signupLastName" name="lastName" class="form-input" placeholder="Doe" autocomplete="family-name" required>
+                      </div>
+                      <span class="field-msg" id="lastNameMsg"></span>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="signupEmail">Email address</label>
+                    <div class="input-shell" id="emailShell">
+                      <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/>
+                      </svg>
+                      <input type="email" id="signupEmail" name="email" class="form-input" placeholder="you@example.com" autocomplete="email" required>
+                    </div>
+                    <span class="field-msg" id="emailMsg"></span>
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="signupPhone">Phone <span style="font-weight:400;opacity:0.5;">(optional)</span></label>
+                    <div class="input-shell" id="phoneShell">
+                      <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+                      </svg>
+                      <input type="tel" id="signupPhone" name="phone" class="form-input" placeholder="+91 98765 43210" autocomplete="tel">
+                    </div>
+                    <span class="field-msg" id="phoneMsg"></span>
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="signupPassword">Password</label>
+                    <div class="input-shell" id="passwordShell">
+                      <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                      </svg>
+                      <input type="password" id="signupPassword" name="password" class="form-input" placeholder="Create a strong password" autocomplete="new-password" required>
+                      <button type="button" class="password-toggle" onclick="signupTogglePassword('signupPassword',this)" aria-label="Show password">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+                        </svg>
+                      </button>
+                    </div>
+                    <div class="password-strength">
+                      <div class="strength-bar"><div class="strength-fill" id="strengthFill" style="width:0%;background:#e58a7a;"></div></div>
+                      <span class="strength-text" id="strengthText" aria-live="polite">&nbsp;</span>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="signupConfirmPassword">Confirm password</label>
+                    <div class="input-shell" id="confirmPasswordShell">
+                      <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                      </svg>
+                      <input type="password" id="signupConfirmPassword" name="confirmPassword" class="form-input" placeholder="Confirm your password" autocomplete="new-password" required>
+                      <button type="button" class="password-toggle" onclick="signupTogglePassword('signupConfirmPassword',this)" aria-label="Show password">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+                        </svg>
+                      </button>
+                    </div>
+                    <span class="field-msg" id="confirmMsg"></span>
+                  </div>
+
+                  <div class="form-group terms-row">
+                    <input type="checkbox" id="terms" name="terms" required>
+                    <label for="terms">I agree to the <a href="/terms">Terms of Service</a> and <a href="/privacy">Privacy Policy</a></label>
+                  </div>
+
+                  <div id="signupError" class="auth-error" role="alert"></div>
+
+                  <button type="submit" class="btn btn-primary w-full btn-lg" id="submitBtn">Create account</button>
+                </form>
+
+                <div class="auth-divider"><span>Or continue with</span></div>
+                <div class="auth-social">
+                  <button type="button" class="social-btn">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
                     </svg>
+                    Google
+                  </button>
+                  <button type="button" class="social-btn">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                    </svg>
+                    GitHub
                   </button>
                 </div>
-              </div>
+                <p class="auth-footer-text">
+                  Already have an account? <a href="#" onclick="goToLogin();return false;">Sign in</a>
+                </p>
+              </div><!-- end signupPanel -->
 
-              <div class="form-group" style="flex-direction: row; align-items: center; gap: var(--space-3);">
-                <input type="checkbox" id="remember" name="remember"
-                  style="width: 16px; height: 16px; accent-color: var(--ap-gold);">
-                <label for="remember" class="text-sm" style="cursor: pointer;">Remember me</label>
-              </div>
+              <!-- ══ PANEL 1: REGISTRATION SUCCESS ═══════════════════ -->
+              <div class="auth-panel" id="successPanel">
+                <div class="success-panel">
+                  <div class="success-ring" id="successRing">
+                    <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <!-- Background circle -->
+                      <circle class="ring-bg" cx="40" cy="40" r="34" stroke-width="3"/>
+                      <!-- Animated fill circle (rotated to start at top) -->
+                      <circle class="ring-fill" cx="40" cy="40" r="34" stroke-width="3"
+                        stroke-dasharray="213.6" stroke-dashoffset="213.6"
+                        transform="rotate(-90 40 40)"/>
+                      <!-- Checkmark -->
+                      <polyline class="check-mark"
+                        points="24,41 34,51 54,30"
+                        stroke-width="3"
+                        stroke-dasharray="40" stroke-dashoffset="40"/>
+                    </svg>
+                  </div>
 
-              <button type="submit" class="btn btn-primary w-full btn-lg">Sign in</button>
-            </form>
+                  <h2 class="success-title">Registration Successful!</h2>
+                  <p class="success-message">
+                    Your Poshaarya account has been created successfully.<br>
+                    Welcome to your wellness journey!
+                  </p>
+                  <p class="success-redirect-hint">Taking you to sign in…</p>
+                </div>
+              </div><!-- end successPanel -->
 
-            <div class="auth-divider">
-              <span>Or continue with</span>
-            </div>
+              <!-- ══ PANEL 2: LOGIN ═══════════════════════════════════ -->
+              <div class="auth-panel" id="loginPanel">
+                <div class="auth-header">
+                  
+                  <h1 class="auth-title">Welcome back</h1>
+                  <p class="auth-subtitle">Sign in to continue your wellness journey</p>
+                </div>
 
-            <div class="auth-social">
-              <button class="social-btn">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                  <path
-                    d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" />
-                  <path
-                    d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
-                  <path
-                    d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" />
-                  <path
-                    d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" />
-                </svg>
-                Google
-              </button>
-              <button class="social-btn">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                  <path
-                    d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
-                </svg>
-                GitHub
-              </button>
-            </div>
+                <div id="errorAlert" class="auth-error" role="alert"></div>
 
-            <p class="auth-footer-text">
-              Don't have an account? <a href="/signup" style="font-weight: 600;">Create one</a>
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
+                <form id="authForm" class="auth-form" novalidate>
+                  <div class="form-group">
+                    <label class="form-label" for="email">Email address</label>
+                    <input type="email" id="email" name="email" class="form-input" placeholder="you@example.com" required autocomplete="email">
+                  </div>
+
+                  <div class="form-group">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                      <label class="form-label" for="password" style="margin-bottom:0;">Password</label>
+                      <a href="/forgot-password" style="font-size:0.8125rem;color:var(--ap-gold-soft);">Forgot password?</a>
+                    </div>
+                    <div class="password-input-wrapper">
+                      <input type="password" id="password" name="password" class="form-input" placeholder="Enter your password" required autocomplete="current-password">
+                      <button type="button" class="password-toggle" onclick="togglePassword('password')" aria-label="Show password">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div style="display:flex;align-items:center;gap:10px;">
+                    <input type="checkbox" id="remember" name="remember" style="width:15px;height:15px;accent-color:var(--ap-gold);flex-shrink:0;">
+                    <label for="remember" style="font-size:0.8125rem;cursor:pointer;color:rgba(246,241,228,0.7);">Remember me</label>
+                  </div>
+
+                  <button type="submit" class="btn btn-primary w-full btn-lg">Sign in</button>
+                </form>
+
+                <div class="auth-divider"><span>Or continue with</span></div>
+                <div class="auth-social">
+                  <button type="button" class="social-btn">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                    </svg>
+                    Google
+                  </button>
+                  <button type="button" class="social-btn">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                    </svg>
+                    GitHub
+                  </button>
+                </div>
+                <p class="auth-footer-text">
+                  Don't have an account? <a href="#" onclick="goToSignup();return false;">Create one</a>
+                </p>
+              </div><!-- end loginPanel -->
+
+            </div><!-- end .auth-slider -->
+          </div><!-- end .auth-stage -->
+        </div><!-- end .ap-stack -->
+      </div><!-- end .auth-scene -->
+    </div><!-- end .auth-page -->
 
     <script>
       (function () {
         'use strict';
 
-        var card = document.getElementById('authCard');
-        var container = document.querySelector('.auth-container');
-        if (!card || !container) return;
+        var slider = document.getElementById('authSlider');
+        var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-        var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (reduceMotion) return;
+        // ── Slide helpers ─────────────────────────────────────────────
+        function slideTo(state) {
+          // state: 'signup' | 'success' | 'login'
+          if (prefersReducedMotion) {
+            slider.style.transition = 'none';
+          }
+          slider.className = 'auth-slider at-' + state;
+          // Scroll the target panel to top
+          var panel = state === 'signup' ? 'signupPanel' : state === 'success' ? 'successPanel' : 'loginPanel';
+          var el = document.getElementById(panel);
+          if (el) el.scrollTop = 0;
+        }
 
-        var maxTilt = 7;
+        // ── Public navigation functions ───────────────────────────────
+        window.goToSignup = function () {
+          slideTo('signup');
+          history.pushState({}, '', '/signup');
+        };
 
-        container.addEventListener('mousemove', function (e) {
-          var rect = container.getBoundingClientRect();
-          var x = (e.clientX - rect.left) / rect.width;
-          var y = (e.clientY - rect.top) / rect.height;
-          var rotateY = (x - 0.5) * maxTilt * 2;
-          var rotateX = (0.5 - y) * maxTilt * 2;
-          card.style.transform = 'rotateX(' + rotateX + 'deg) rotateY(' + rotateY + 'deg) translateZ(10px)';
+        window.goToLogin = function () {
+          slideTo('login');
+          history.pushState({}, '', '/login');
+        };
+
+        // Also expose for inline onclick compatibility
+        window.toggleAuthView = function (view) {
+          if (view === 'signup') window.goToSignup();
+          else window.goToLogin();
+        };
+
+        // ── Popstate support ──────────────────────────────────────────
+        window.addEventListener('popstate', function () {
+          if (location.pathname === '/signup') slideTo('signup');
+          else slideTo('login');
         });
 
-        container.addEventListener('mouseleave', function () {
-          card.style.transform = 'rotateX(0deg) rotateY(0deg) translateZ(0px)';
+        // ── Initialize based on URL ───────────────────────────────────
+        if (location.pathname === '/signup') {
+          slideTo('signup');
+        } else {
+          slideTo('login');
+        }
+
+        // ── Login password toggle ─────────────────────────────────────
+        window.togglePassword = function (id) {
+          var inp = document.getElementById(id);
+          if (inp) inp.type = inp.type === 'password' ? 'text' : 'password';
+        };
+
+        // ── Signup password toggle ────────────────────────────────────
+        window.signupTogglePassword = function (fieldId, btn) {
+          var inp = document.getElementById(fieldId);
+          if (!inp) return;
+          var showing = inp.type === 'text';
+          inp.type = showing ? 'password' : 'text';
+          btn.setAttribute('aria-label', showing ? 'Show password' : 'Hide password');
+          btn.style.opacity = showing ? '1' : '0.65';
+        };
+
+        // ── Signup form references ────────────────────────────────────
+        var sfm  = document.getElementById('signupForm');
+        var sfn  = document.getElementById('signupFirstName');
+        var sln  = document.getElementById('signupLastName');
+        var sem  = document.getElementById('signupEmail');
+        var sph  = document.getElementById('signupPhone');
+        var spw  = document.getElementById('signupPassword');
+        var scpw = document.getElementById('signupConfirmPassword');
+        var sfi  = document.getElementById('strengthFill');
+        var stt  = document.getElementById('strengthText');
+        var signupErr = document.getElementById('signupError');
+
+        // ── Validation helpers ────────────────────────────────────────
+        function setField(inp, shellId, msgId, valid, msg) {
+          var sh = document.getElementById(shellId);
+          var me = document.getElementById(msgId);
+          if (sh) {
+            sh.classList.toggle('is-invalid', !valid && !!msg);
+            sh.classList.toggle('is-valid', valid);
+          }
+          if (me) {
+            me.textContent = msg || '';
+            me.className = 'field-msg' + (valid ? ' success' : msg ? ' error' : '');
+          }
+        }
+
+        function vName(inp, shellId, msgId, lbl) {
+          var v = inp.value.trim();
+          if (!v) { setField(inp, shellId, msgId, false, ''); return false; }
+          if (v.length < 2) { setField(inp, shellId, msgId, false, lbl + ' is too short'); return false; }
+          setField(inp, shellId, msgId, true, '');
+          return true;
+        }
+
+        function vEmail() {
+          var v = sem.value.trim();
+          var ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+          setField(sem, 'emailShell', 'emailMsg', ok, v && !ok ? 'Enter a valid email' : '');
+          return ok;
+        }
+
+        function vPhone() {
+          var v = sph.value.trim();
+          if (!v) { setField(sph, 'phoneShell', 'phoneMsg', false, ''); return true; }
+          var ok = /^[+\d][\d\s\-]{7,}$/.test(v);
+          setField(sph, 'phoneShell', 'phoneMsg', ok, ok ? '' : 'Enter a valid phone number');
+          return ok;
+        }
+
+        function scorePassword(v) {
+          var s = 0;
+          if (v.length >= 8)  s++;
+          if (v.length >= 12) s++;
+          if (/[a-z]/.test(v) && /[A-Z]/.test(v)) s++;
+          if (/\d/.test(v))   s++;
+          if (/[^A-Za-z0-9]/.test(v)) s++;
+          return s;
+        }
+
+        function updateStrength() {
+          var v = spw.value;
+          var levels = [
+            {pct:0,   lbl:'',         col:'#e58a7a'},
+            {pct:20,  lbl:'Weak',     col:'#e58a7a'},
+            {pct:40,  lbl:'Fair',     col:'#e0a15a'},
+            {pct:60,  lbl:'Good',     col:'#d9c05a'},
+            {pct:80,  lbl:'Strong',   col:'#a3c76e'},
+            {pct:100, lbl:'Excellent',col:'#3fe0a5'}
+          ];
+          var lv = levels[v ? Math.min(scorePassword(v) + 1, levels.length - 1) : 0];
+          sfi.style.width      = lv.pct + '%';
+          sfi.style.background = lv.col;
+          stt.textContent      = lv.lbl || ' ';
+          return v.length >= 8;
+        }
+
+        function vConfirm() {
+          if (!scpw.value) { setField(scpw, 'confirmPasswordShell', 'confirmMsg', false, ''); return false; }
+          var ok = scpw.value === spw.value;
+          setField(scpw, 'confirmPasswordShell', 'confirmMsg', ok, ok ? '' : 'Passwords do not match');
+          return ok;
+        }
+
+        // Live validation
+        sfn.addEventListener('input',  function () { vName(sfn,'firstNameShell','firstNameMsg','First name'); });
+        sln.addEventListener('input',  function () { vName(sln,'lastNameShell','lastNameMsg','Last name'); });
+        sem.addEventListener('input',  vEmail);
+        sph.addEventListener('input',  vPhone);
+        spw.addEventListener('input',  function () { updateStrength(); if (scpw.value) vConfirm(); });
+        scpw.addEventListener('input', vConfirm);
+
+        // Initial strength bar state
+        updateStrength();
+
+        // ── Signup submit handler ─────────────────────────────────────
+        sfm.addEventListener('submit', async function (e) {
+          e.preventDefault();
+          signupErr.classList.remove('visible');
+
+          var ok = [
+            vName(sfn,'firstNameShell','firstNameMsg','First name'),
+            vName(sln,'lastNameShell','lastNameMsg','Last name'),
+            vEmail(),
+            vPhone(),
+            updateStrength(),
+            vConfirm(),
+            document.getElementById('terms').checked
+          ];
+          if (ok.indexOf(false) !== -1) return;
+
+          var btn  = document.getElementById('submitBtn');
+          var orig = btn.textContent;
+          btn.textContent = 'Creating account…';
+          btn.disabled    = true;
+
+          try {
+            var fd = new FormData(sfm), data = {};
+            fd.forEach(function (v, k) { data[k] = v; });
+
+            var res  = await fetch('/signup', {
+              method: 'POST',
+              headers: {'Content-Type': 'application/json'},
+              body: JSON.stringify(data)
+            });
+            var json = await res.json();
+
+            if (res.ok && json.success) {
+              // ── Success: slide to success panel, then auto-slide to login ──
+              slideTo('success');
+              history.pushState({}, '', '/login'); // pre-set URL
+
+              // Trigger check animation
+              setTimeout(function () {
+                var ring = document.getElementById('successRing');
+                if (ring) ring.classList.add('animate');
+              }, 100);
+
+              // Auto-slide to login after 2.2s
+              setTimeout(function () {
+                slideTo('login');
+              }, 2200);
+
+            } else {
+              signupErr.textContent = json.message || 'Signup failed. Please try again.';
+              signupErr.classList.add('visible');
+            }
+
+          } catch (err) {
+            signupErr.textContent = 'A network error occurred. Please try again.';
+            signupErr.classList.add('visible');
+          } finally {
+            btn.textContent = orig;
+            btn.disabled    = false;
+          }
         });
+
+        // ── Login form ────────────────────────────────────────────────
+        var loginForm = document.getElementById('authForm');
+        var loginErr  = document.getElementById('errorAlert');
+
+        if (loginForm) {
+          loginForm.addEventListener('submit', async function (e) {
+            e.preventDefault();
+            loginErr.classList.remove('visible');
+
+            var emailVal    = document.getElementById('email').value.trim();
+            var passwordVal = document.getElementById('password').value;
+            var rememberVal = document.getElementById('remember').checked;
+
+            if (!emailVal || !passwordVal) {
+              loginErr.textContent = 'Please enter your email and password.';
+              loginErr.classList.add('visible');
+              return;
+            }
+
+            var submitBtn = loginForm.querySelector('[type="submit"]');
+            var origText  = submitBtn.textContent;
+            submitBtn.textContent = 'Signing in\u2026';
+            submitBtn.disabled    = true;
+
+            try {
+              var res = await fetch('/login', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({ email: emailVal, password: passwordVal, rememberMe: rememberVal })
+              });
+              var json = await res.json();
+
+              if (res.ok && json.success) {
+                window.location.href = json.redirect || json.redirectUrl || '/dashboard';
+              } else {
+                loginErr.textContent = json.message || 'Invalid email or password.';
+                loginErr.classList.add('visible');
+              }
+            } catch (err) {
+              loginErr.textContent = 'A network error occurred. Please try again.';
+              loginErr.classList.add('visible');
+            } finally {
+              submitBtn.textContent = origText;
+              submitBtn.disabled    = false;
+            }
+          });
+        }
+
       })();
     </script>
 
@@ -2761,58 +3422,22 @@
         });
       }
 
-      // ─── Password Strength Indicator ───
 
-      function setupPasswordStrength() {
-        var passwordInput = document.getElementById('password');
-        var strengthFill = document.getElementById('strengthFill');
-        var strengthText = document.getElementById('strengthText');
-
-        if (!passwordInput || !strengthFill || !strengthText) return;
-
-        passwordInput.addEventListener('input', function () {
-          var val = passwordInput.value;
-          var score = 0;
-
-          if (val.length >= 8) score += 25;
-          if (val.length >= 12) score += 15;
-          if (/[A-Z]/.test(val)) score += 20;
-          if (/[a-z]/.test(val)) score += 10;
-          if (/[0-9]/.test(val)) score += 15;
-          if (/[^A-Za-z0-9]/.test(val)) score += 15;
-
-          var pct = Math.min(score, 100);
-          strengthFill.style.width = pct + '%';
-
-          if (pct < 30) {
-            strengthFill.style.background = '#ef4444';
-            strengthText.textContent = 'Weak';
-            strengthText.style.color = '#ef4444';
-          } else if (pct < 60) {
-            strengthFill.style.background = '#f59e0b';
-            strengthText.textContent = 'Medium';
-            strengthText.style.color = '#f59e0b';
-          } else if (pct < 85) {
-            strengthFill.style.background = '#22c55e';
-            strengthText.textContent = 'Strong';
-            strengthText.style.color = '#22c55e';
-          } else {
-            strengthFill.style.background = '#16a34a';
-            strengthText.textContent = 'Very Strong';
-            strengthText.style.color = '#16a34a';
-          }
-        });
-      }
 
       // ─── Smooth Scroll ───
 
       function setupSmoothScroll() {
         document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
           anchor.addEventListener('click', function (e) {
-            var target = document.querySelector(this.getAttribute('href'));
-            if (target) {
-              e.preventDefault();
-              target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            var href = this.getAttribute('href');
+            if (href && href.startsWith('#') && href.length > 1) {
+              try {
+                var target = document.querySelector(href);
+                if (target) {
+                  e.preventDefault();
+                  target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+              } catch (_) {}
             }
           });
         });
@@ -2823,42 +3448,12 @@
       document.addEventListener('DOMContentLoaded', function () {
         animateCounters();
         setupIntersectionObserver();
-        setupPasswordStrength();
         setupSmoothScroll();
       });
     })();
   </script>
 
-  <script src="/js/api.js"></script>
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      const form = document.getElementById('authForm');
-      const errorAlert = document.getElementById('errorAlert');
 
-      if (form) {
-        form.addEventListener('submit', async (e) => {
-          e.preventDefault();
-          errorAlert.style.display = 'none';
-
-          const email = document.getElementById('email').value;
-          const password = document.getElementById('password').value;
-
-          try {
-            await api.request('/auth/login', {
-              method: 'POST',
-              body: JSON.stringify({ email, password })
-            });
-
-            // On success, redirect to dashboard
-            window.location.href = '/dashboard/';
-          } catch (err) {
-            errorAlert.textContent = err.message || 'Login failed. Please try again.';
-            errorAlert.style.display = 'block';
-          }
-        });
-      }
-    });
-  </script>
 </body>
 
 </html>

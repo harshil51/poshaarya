@@ -65,6 +65,10 @@ model User {
   userRoles            UserRole[]
   wallet               Wallet?
   weightLogs           WeightLog[]
+  achievements         UserAchievement[]
+  dailyCalories        DailyCalorie[]
+  goals                Goal[]
+  waterLogs            WaterLog[]
   workoutPlans         WorkoutPlan[]
 
   @@index([email, status], map: "idx_users_email_status")
@@ -381,7 +385,7 @@ model Recipe {
 
 /// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
 model AiPredictionLog {
-  id              String    @id @db.Char(36)
+  id String @id @default(cuid()) @db.Char(36)
   userId          String    @map("user_id") @db.Char(36)
   modelName       String    @map("model_name") @db.VarChar(100)
   predictionType  String    @map("prediction_type") @db.VarChar(100)
@@ -398,7 +402,7 @@ model AiPredictionLog {
 }
 
 model ApiKey {
-  id             String       @id @db.Char(36)
+  id String @id @default(cuid()) @db.Char(36)
   organizationId String       @map("organization_id") @db.Char(36)
   name           String       @db.VarChar(255)
   apiKeyHash     String       @unique(map: "api_key_hash") @map("api_key_hash") @db.VarChar(255)
@@ -418,7 +422,7 @@ model ApiKey {
 
 /// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
 model AuditLog {
-  id             String        @id @db.Char(36)
+  id String @id @default(cuid()) @db.Char(36)
   organizationId String?       @map("organization_id") @db.Char(36)
   actorId        String?       @map("actor_id") @db.Char(36)
   entityType     String        @map("entity_type") @db.VarChar(100)
@@ -440,7 +444,7 @@ model AuditLog {
 
 /// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
 model AuthOtp {
-  id         String    @id @db.Char(36)
+  id String @id @default(cuid()) @db.Char(36)
   userId     String?   @map("user_id") @db.Char(36)
   identifier String    @db.VarChar(255)
   otpHash    String    @map("otp_hash") @db.VarChar(255)
@@ -455,7 +459,7 @@ model AuthOtp {
 }
 
 model AuthRefreshToken {
-  id        String    @id @db.Char(36)
+  id String @id @default(cuid()) @db.Char(36)
   userId    String    @map("user_id") @db.Char(36)
   token     String    @unique(map: "token") @db.VarChar(500)
   isRevoked Boolean?  @default(false) @map("is_revoked")
@@ -470,7 +474,7 @@ model AuthRefreshToken {
 }
 
 model AuthSession {
-  id           String    @id @db.Char(36)
+  id String @id @default(cuid()) @db.Char(36)
   userId       String    @map("user_id") @db.Char(36)
   sessionToken String    @unique(map: "session_token") @map("session_token") @db.VarChar(500)
   deviceName   String?   @map("device_name") @db.VarChar(255)
@@ -488,7 +492,7 @@ model AuthSession {
 }
 
 model Barcode {
-  id        String    @id @db.Char(36)
+  id String @id @default(cuid()) @db.Char(36)
   foodId    String    @map("food_id") @db.Char(36)
   barcode   String    @unique(map: "barcode") @db.VarChar(255)
   format    String?   @default("EAN-13") @db.VarChar(50)
@@ -512,7 +516,7 @@ model BlogTag {
 }
 
 model BlogTranslation {
-  id           String    @id @db.Char(36)
+  id String @id @default(cuid()) @db.Char(36)
   blogId       String    @map("blog_id") @db.Char(36)
   languageCode String    @map("language_code") @db.VarChar(10)
   title        String    @db.VarChar(500)
@@ -526,7 +530,7 @@ model BlogTranslation {
 }
 
 model BodyMeasurement {
-  id                String    @id @db.Char(36)
+  id String @id @default(cuid()) @db.Char(36)
   userId            String    @map("user_id") @db.Char(36)
   logDate           DateTime  @map("log_date") @db.Date
   chestCm           Decimal?  @map("chest_cm") @db.Decimal(5, 2)
@@ -545,7 +549,7 @@ model BodyMeasurement {
 
 /// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
 model Coupon {
-  id             String        @id @db.Char(36)
+  id String @id @default(cuid()) @db.Char(36)
   organizationId String?       @map("organization_id") @db.Char(36)
   code           String        @unique(map: "code") @db.VarChar(50)
   description    String?       @db.Text
@@ -565,7 +569,7 @@ model Coupon {
 }
 
 model Department {
-  id             String       @id @db.Char(36)
+  id String @id @default(cuid()) @db.Char(36)
   organizationId String       @map("organization_id") @db.Char(36)
   name           String       @db.VarChar(255)
   description    String?      @db.Text
@@ -582,7 +586,7 @@ model Department {
 }
 
 model EmergencyContact {
-  id           String    @id @db.Char(36)
+  id String @id @default(cuid()) @db.Char(36)
   userId       String    @map("user_id") @db.Char(36)
   name         String    @db.VarChar(255)
   relationship String?   @db.VarChar(100)
@@ -598,7 +602,7 @@ model EmergencyContact {
 }
 
 model ExerciseCategory {
-  id          String     @id @db.Char(36)
+  id String @id @default(cuid()) @db.Char(36)
   name        String     @db.VarChar(255)
   slug        String     @unique(map: "slug") @db.VarChar(255)
   description String?    @db.Text
@@ -610,7 +614,7 @@ model ExerciseCategory {
 }
 
 model FamilyGroup {
-  id             String         @id @db.Char(36)
+  id String @id @default(cuid()) @db.Char(36)
   billingOwnerId String         @map("billing_owner_id") @db.Char(36)
   name           String         @db.VarChar(255)
   createdAt      DateTime?      @default(now()) @map("created_at") @db.Timestamp(0)
@@ -640,7 +644,7 @@ model FamilyMember {
 
 /// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
 model FeatureFlag {
-  id             String        @id @db.Char(36)
+  id String @id @default(cuid()) @db.Char(36)
   organizationId String?       @map("organization_id") @db.Char(36)
   flagKey        String        @map("flag_key") @db.VarChar(255)
   isEnabled      Boolean?      @default(false) @map("is_enabled")
@@ -654,7 +658,7 @@ model FeatureFlag {
 
 /// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
 model FitnessProfile {
-  id              String    @id @db.Char(36)
+  id String @id @default(cuid()) @db.Char(36)
   userId          String    @unique(map: "user_id") @map("user_id") @db.Char(36)
   currentHeightCm Decimal?  @map("current_height_cm") @db.Decimal(5, 2)
   currentWeightKg Decimal?  @map("current_weight_kg") @db.Decimal(5, 2)
@@ -671,7 +675,7 @@ model FitnessProfile {
 }
 
 model FoodSynonym {
-  id           String    @id @db.Char(36)
+  id String @id @default(cuid()) @db.Char(36)
   foodId       String    @map("food_id") @db.Char(36)
   synonym      String    @db.VarChar(255)
   languageCode String?   @default("en") @map("language_code") @db.VarChar(10)
@@ -684,7 +688,7 @@ model FoodSynonym {
 }
 
 model FoodTranslation {
-  id           String    @id @db.Char(36)
+  id String @id @default(cuid()) @db.Char(36)
   foodId       String    @map("food_id") @db.Char(36)
   languageCode String    @map("language_code") @db.VarChar(10)
   name         String    @db.VarChar(255)
@@ -698,7 +702,7 @@ model FoodTranslation {
 }
 
 model FoodVersion {
-  id                String             @id @db.Char(36)
+  id String @id @default(cuid()) @db.Char(36)
   foodId            String             @map("food_id") @db.Char(36)
   version           Int
   name              String             @db.VarChar(255)
@@ -721,7 +725,7 @@ model FoodVersion {
 
 /// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
 model HealthProfile {
-  id                 String    @id @db.Char(36)
+  id String @id @default(cuid()) @db.Char(36)
   userId             String    @unique(map: "user_id") @map("user_id") @db.Char(36)
   medicalConditions  Json?     @map("medical_conditions")
   allergies          Json?
@@ -737,7 +741,7 @@ model HealthProfile {
 
 /// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
 model Invoice {
-  id                String        @id @db.Char(36)
+  id String @id @default(cuid()) @db.Char(36)
   userId            String        @map("user_id") @db.Char(36)
   subscriptionId    String?       @map("subscription_id") @db.Char(36)
   invoiceNumber     String        @unique(map: "invoice_number") @map("invoice_number") @db.VarChar(100)
@@ -763,7 +767,7 @@ model Invoice {
 
 /// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
 model LoginHistory {
-  id            String    @id @db.Char(36)
+  id String @id @default(cuid()) @db.Char(36)
   userId        String    @map("user_id") @db.Char(36)
   loginAt       DateTime? @default(now()) @map("login_at") @db.Timestamp(0)
   ipAddress     String?   @map("ip_address") @db.VarChar(45)
@@ -777,7 +781,7 @@ model LoginHistory {
 }
 
 model MealPlanDay {
-  id                String          @id @db.Char(36)
+  id String @id @default(cuid()) @db.Char(36)
   mealPlanVersionId String          @map("meal_plan_version_id") @db.Char(36)
   dayNumber         Int             @map("day_number")
   title             String?         @db.VarChar(255)
@@ -793,7 +797,7 @@ model MealPlanDay {
 /// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
 /// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
 model MealPlanItem {
-  id              String         @id @db.Char(36)
+  id String @id @default(cuid()) @db.Char(36)
   mealPlanDayId   String         @map("meal_plan_day_id") @db.Char(36)
   mealType        String         @map("meal_type") @db.VarChar(50)
   foodVersionId   String?        @map("food_version_id") @db.Char(36)
@@ -813,7 +817,7 @@ model MealPlanItem {
 }
 
 model MealPlanVersion {
-  id           String        @id @db.Char(36)
+  id String @id @default(cuid()) @db.Char(36)
   mealPlanId   String        @map("meal_plan_id") @db.Char(36)
   version      Int
   changeReason String?       @map("change_reason") @db.Text
@@ -828,7 +832,7 @@ model MealPlanVersion {
 
 /// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
 model MealPlan {
-  id               String            @id @db.Char(36)
+  id String @id @default(cuid()) @db.Char(36)
   organizationId   String?           @map("organization_id") @db.Char(36)
   userId           String?           @map("user_id") @db.Char(36)
   name             String            @db.VarChar(255)
@@ -850,7 +854,7 @@ model MealPlan {
 }
 
 model MealTemplate {
-  id          String    @id @db.Char(36)
+  id String @id @default(cuid()) @db.Char(36)
   userId      String    @map("user_id") @db.Char(36)
   name        String    @db.VarChar(255)
   description String?   @db.Text
@@ -864,7 +868,7 @@ model MealTemplate {
 
 /// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
 model Media {
-  id            String    @id @db.Char(36)
+  id String @id @default(cuid()) @db.Char(36)
   userId        String    @map("user_id") @db.Char(36)
   entityType    String    @map("entity_type") @db.VarChar(50)
   entityId      String    @map("entity_id") @db.Char(36)
@@ -880,7 +884,7 @@ model Media {
 }
 
 model NotificationSetting {
-  id              String    @id @db.Char(36)
+  id String @id @default(cuid()) @db.Char(36)
   userId          String    @unique(map: "user_id") @map("user_id") @db.Char(36)
   emailPromotions Boolean?  @default(true) @map("email_promotions")
   emailUpdates    Boolean?  @default(true) @map("email_updates")
@@ -900,7 +904,7 @@ model NotificationSetting {
 
 /// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
 model NotificationTemplate {
-  id           String    @id @db.Char(36)
+  id String @id @default(cuid()) @db.Char(36)
   name         String    @unique(map: "name") @db.VarChar(255)
   subject      String?   @db.VarChar(500)
   bodyTemplate String    @map("body_template") @db.Text
@@ -912,7 +916,7 @@ model NotificationTemplate {
 }
 
 model NutritionalInfo {
-  id            String      @id @db.Char(36)
+  id String @id @default(cuid()) @db.Char(36)
   foodVersionId String      @unique(map: "food_version_id") @map("food_version_id") @db.Char(36)
   calories      Decimal     @default(0.00) @db.Decimal(8, 2)
   protein       Decimal     @default(0.00) @db.Decimal(8, 2)
@@ -965,7 +969,7 @@ model OrganizationRole {
 }
 
 model Organization {
-  id                String             @id @db.Char(36)
+  id String @id @default(cuid()) @db.Char(36)
   name              String             @db.VarChar(255)
   slug              String             @unique(map: "slug") @db.VarChar(255)
   domain            String?            @unique(map: "domain") @db.VarChar(255)
@@ -998,7 +1002,7 @@ model Organization {
 }
 
 model Permission {
-  id              String           @id @db.Char(36)
+  id String @id @default(cuid()) @db.Char(36)
   module          String           @db.VarChar(100)
   action          String           @db.VarChar(100)
   description     String?          @db.Text
@@ -1012,7 +1016,7 @@ model Permission {
 
 /// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
 model Plan {
-  id              String         @id @db.Char(36)
+  id String @id @default(cuid()) @db.Char(36)
   name            String         @db.VarChar(255)
   description     String?        @db.Text
   price           Decimal        @db.Decimal(10, 2)
@@ -1033,7 +1037,7 @@ model Plan {
 
 /// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
 model PrivacySetting {
-  id                String    @id @db.Char(36)
+  id String @id @default(cuid()) @db.Char(36)
   userId            String    @unique(map: "user_id") @map("user_id") @db.Char(36)
   profileVisibility String?   @default("PRIVATE") @map("profile_visibility") @db.VarChar(50)
   showWeight        Boolean?  @default(false) @map("show_weight")
@@ -1050,7 +1054,7 @@ model PrivacySetting {
 
 /// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
 model RecentSearch {
-  id          String    @id @db.Char(36)
+  id String @id @default(cuid()) @db.Char(36)
   userId      String    @map("user_id") @db.Char(36)
   searchQuery String?   @map("search_query") @db.VarChar(255)
   foodId      String?   @map("food_id") @db.Char(36)
@@ -1065,7 +1069,7 @@ model RecentSearch {
 
 /// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
 model RecipeIngredient {
-  id              String        @id @db.Char(36)
+  id String @id @default(cuid()) @db.Char(36)
   recipeVersionId String        @map("recipe_version_id") @db.Char(36)
   foodVersionId   String        @map("food_version_id") @db.Char(36)
   quantity        Decimal       @db.Decimal(8, 2)
@@ -1082,7 +1086,7 @@ model RecipeIngredient {
 }
 
 model RecipeStep {
-  id              String        @id @db.Char(36)
+  id String @id @default(cuid()) @db.Char(36)
   recipeVersionId String        @map("recipe_version_id") @db.Char(36)
   stepNumber      Int           @map("step_number")
   instruction     String        @db.Text
@@ -1096,7 +1100,7 @@ model RecipeStep {
 }
 
 model RecipeTranslation {
-  id           String    @id @db.Char(36)
+  id String @id @default(cuid()) @db.Char(36)
   recipeId     String    @map("recipe_id") @db.Char(36)
   languageCode String    @map("language_code") @db.VarChar(10)
   name         String    @db.VarChar(255)
@@ -1110,7 +1114,7 @@ model RecipeTranslation {
 }
 
 model RecipeVersion {
-  id                String             @id @db.Char(36)
+  id String @id @default(cuid()) @db.Char(36)
   recipeId          String             @map("recipe_id") @db.Char(36)
   version           Int
   name              String             @db.VarChar(255)
@@ -1133,7 +1137,7 @@ model RecipeVersion {
 
 /// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
 model ReferralHistory {
-  id              String    @id @db.Char(36)
+  id String @id @default(cuid()) @db.Char(36)
   referralId      String    @map("referral_id") @db.Char(36)
   referredUserId  String    @unique(map: "uq_rh_referred") @map("referred_user_id") @db.Char(36)
   rewardAmount    Decimal?  @map("reward_amount") @db.Decimal(10, 2)
@@ -1149,7 +1153,7 @@ model ReferralHistory {
 
 /// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
 model Referral {
-  id                 String            @id @db.Char(36)
+  id String @id @default(cuid()) @db.Char(36)
   userId             String            @unique(map: "user_id") @map("user_id") @db.Char(36)
   referralCode       String            @unique(map: "referral_code") @map("referral_code") @db.VarChar(50)
   totalReferred      Int?              @default(0) @map("total_referred")
@@ -1164,7 +1168,7 @@ model Referral {
 
 /// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
 model Refund {
-  id               String    @id @db.Char(36)
+  id String @id @default(cuid()) @db.Char(36)
   paymentId        String    @map("payment_id") @db.Char(36)
   amount           Decimal   @db.Decimal(10, 2)
   reason           String?   @db.Text
@@ -1193,7 +1197,7 @@ model RolePermission {
 
 /// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
 model Role {
-  id                String             @id @db.Char(36)
+  id String @id @default(cuid()) @db.Char(36)
   organizationId    String?            @map("organization_id") @db.Char(36)
   name              String             @db.VarChar(100)
   slug              String             @db.VarChar(100)
@@ -1211,7 +1215,7 @@ model Role {
 }
 
 model SystemSetting {
-  id           String    @id @db.Char(36)
+  id String @id @default(cuid()) @db.Char(36)
   settingKey   String    @unique(map: "setting_key") @map("setting_key") @db.VarChar(255)
   settingValue Json      @map("setting_value")
   description  String?   @db.Text
@@ -1223,7 +1227,7 @@ model SystemSetting {
 }
 
 model Tag {
-  id        String    @id @db.Char(36)
+  id String @id @default(cuid()) @db.Char(36)
   name      String    @unique(map: "name") @db.VarChar(255)
   slug      String    @unique(map: "slug") @db.VarChar(255)
   createdAt DateTime? @default(now()) @map("created_at") @db.Timestamp(0)
@@ -1246,7 +1250,7 @@ model TeamMember {
 }
 
 model Team {
-  id             String       @id @db.Char(36)
+  id String @id @default(cuid()) @db.Char(36)
   organizationId String       @map("organization_id") @db.Char(36)
   departmentId   String?      @map("department_id") @db.Char(36)
   name           String       @db.VarChar(255)
@@ -1278,7 +1282,7 @@ model UserFavoriteFood {
 }
 
 model UserPreference {
-  id         String    @id @db.Char(36)
+  id String @id @default(cuid()) @db.Char(36)
   userId     String    @unique(map: "user_id") @map("user_id") @db.Char(36)
   timezone   String?   @default("Asia/Kolkata") @db.VarChar(100)
   dateFormat String?   @default("DD/MM/YYYY") @map("date_format") @db.VarChar(20)
@@ -1309,7 +1313,7 @@ model UserRole {
 
 /// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
 model WalletTransaction {
-  id              String    @id @db.Char(36)
+  id String @id @default(cuid()) @db.Char(36)
   walletId        String    @map("wallet_id") @db.Char(36)
   amount          Decimal   @db.Decimal(10, 2)
   transactionType String    @map("transaction_type") @db.VarChar(50)
@@ -1323,7 +1327,7 @@ model WalletTransaction {
 }
 
 model Wallet {
-  id                 String              @id @db.Char(36)
+  id String @id @default(cuid()) @db.Char(36)
   userId             String              @unique(map: "user_id") @map("user_id") @db.Char(36)
   balance            Decimal?            @default(0.00) @db.Decimal(10, 2)
   currency           String?             @default("INR") @db.VarChar(10)
@@ -1337,7 +1341,7 @@ model Wallet {
 
 /// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
 model WorkoutDay {
-  id               String            @id @db.Char(36)
+  id String @id @default(cuid()) @db.Char(36)
   workoutWeekId    String            @map("workout_week_id") @db.Char(36)
   dayNumber        Int               @map("day_number")
   isRestDay        Boolean?          @default(false) @map("is_rest_day")
@@ -1352,7 +1356,7 @@ model WorkoutDay {
 }
 
 model WorkoutExercise {
-  id              String     @id @db.Char(36)
+  id String @id @default(cuid()) @db.Char(36)
   workoutDayId    String     @map("workout_day_id") @db.Char(36)
   exerciseId      String     @map("exercise_id") @db.Char(36)
   sets            Int?
@@ -1372,7 +1376,7 @@ model WorkoutExercise {
 
 /// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
 model WorkoutPlan {
-  id             String        @id @db.Char(36)
+  id String @id @default(cuid()) @db.Char(36)
   organizationId String?       @map("organization_id") @db.Char(36)
   userId         String?       @map("user_id") @db.Char(36)
   name           String        @db.VarChar(255)
@@ -1394,7 +1398,7 @@ model WorkoutPlan {
 }
 
 model WorkoutWeek {
-  id            String       @id @db.Char(36)
+  id String @id @default(cuid()) @db.Char(36)
   workoutPlanId String       @map("workout_plan_id") @db.Char(36)
   weekNumber    Int          @map("week_number")
   focus         String?      @db.VarChar(255)
@@ -1403,5 +1407,96 @@ model WorkoutWeek {
   workoutPlan   WorkoutPlan  @relation(fields: [workoutPlanId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "fk_ww_workout_plan")
 
   @@unique([workoutPlanId, weekNumber], map: "uq_ww_week")
-  @@map("workout_weeks")
 }
+
+// ─── Missing Models (added to match existing services) ───────────────────
+
+model WaterLog {
+  id        String    @id @default(cuid()) @db.Char(36)
+  userId    String    @map("user_id") @db.Char(36)
+  amountMl  Int       @default(200) @map("amount_ml")
+  date      DateTime  @db.Date
+  notes     String?   @db.VarChar(500)
+  createdAt DateTime? @default(now()) @map("created_at") @db.Timestamp(0)
+  updatedAt DateTime? @default(now()) @map("updated_at") @db.Timestamp(0)
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@index([userId, date])
+  @@map("water_logs")
+}
+
+model Goal {
+  id           String    @id @default(cuid()) @db.Char(36)
+  userId       String    @map("user_id") @db.Char(36)
+  goalType     String    @map("goal_type") @db.VarChar(100)
+  targetValue  Decimal?  @map("target_value") @db.Decimal(10, 2)
+  currentValue Decimal?  @default(0) @map("current_value") @db.Decimal(10, 2)
+  startDate    DateTime? @map("start_date") @db.Date
+  endDate      DateTime? @map("end_date") @db.Date
+  isActive     Boolean?  @default(true) @map("is_active")
+  isAchieved   Boolean?  @default(false) @map("is_achieved")
+  achievedAt   DateTime? @map("achieved_at") @db.Timestamp(0)
+  notes        String?   @db.Text
+  createdAt    DateTime? @default(now()) @map("created_at") @db.Timestamp(0)
+  updatedAt    DateTime? @default(now()) @map("updated_at") @db.Timestamp(0)
+  user         User      @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@index([userId, goalType])
+  @@map("goals")
+}
+
+model Achievement {
+  id              String            @id @default(cuid()) @db.Char(36)
+  name            String            @db.VarChar(255)
+  slug            String            @unique @db.VarChar(255)
+  description     String?           @db.Text
+  iconUrl         String?           @map("icon_url") @db.VarChar(1000)
+  category        String            @db.VarChar(100)
+  criteria        Json?
+  points          Int?              @default(0)
+  createdAt       DateTime?         @default(now()) @map("created_at") @db.Timestamp(0)
+  userAchievements UserAchievement[]
+
+  @@map("achievements")
+}
+
+model UserAchievement {
+  id            String      @id @default(cuid()) @db.Char(36)
+  userId        String      @map("user_id") @db.Char(36)
+  achievementId String      @map("achievement_id") @db.Char(36)
+  progress      Int?        @default(0)
+  isAchieved    Boolean?    @default(false) @map("is_achieved")
+  achievedAt    DateTime?   @map("achieved_at") @db.Timestamp(0)
+  createdAt     DateTime?   @default(now()) @map("created_at") @db.Timestamp(0)
+  user          User        @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  achievement   Achievement @relation(fields: [achievementId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@unique([userId, achievementId])
+  @@index([achievementId])
+  @@map("user_achievements")
+}
+
+model DailyCalorie {
+  id               String    @id @default(cuid()) @db.Char(36)
+  userId           String    @map("user_id") @db.Char(36)
+  date             DateTime  @db.Date
+  goalCalories     Int?      @map("goal_calories")
+  consumedCalories Decimal?  @default(0) @map("consumed_calories") @db.Decimal(10, 2)
+  burnedCalories   Decimal?  @default(0) @map("burned_calories") @db.Decimal(10, 2)
+  netCalories      Decimal?  @default(0) @map("net_calories") @db.Decimal(10, 2)
+  proteinG         Decimal?  @default(0) @map("protein_g") @db.Decimal(10, 2)
+  carbsG           Decimal?  @default(0) @map("carbs_g") @db.Decimal(10, 2)
+  fatG             Decimal?  @default(0) @map("fat_g") @db.Decimal(10, 2)
+  fiberG           Decimal?  @default(0) @map("fiber_g") @db.Decimal(10, 2)
+  sugarG           Decimal?  @default(0) @map("sugar_g") @db.Decimal(10, 2)
+  waterMl          Int?      @default(0) @map("water_ml")
+  isComplete       Boolean?  @default(false) @map("is_complete")
+  createdAt        DateTime? @default(now()) @map("created_at") @db.Timestamp(0)
+  updatedAt        DateTime? @default(now()) @map("updated_at") @db.Timestamp(0)
+  user             User      @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@unique([userId, date])
+  @@index([userId, date])
+  @@map("daily_calories")
+}
+

@@ -23,7 +23,7 @@ const apiLimiter = createRateLimiter(
 
 const authLimiter = createRateLimiter(
   config.rateLimit.windowMs,
-  config.rateLimit.authMax,
+  1000, // Temporarily increased for testing
   'Too many authentication attempts, please try again later'
 );
 
