@@ -4,12 +4,10 @@ const { ApiResponse, asyncHandler } = require('../../utils');
 class FoodController {
   searchFoods = asyncHandler(async (req, res) => {
     const { query, categoryId, page, limit } = req.query;
-    const result = await foodService.searchFoods({
-      query,
-      categoryId,
-      page,
-      limit,
-    });
+    const result = await foodService.searchFoods(
+      { query, categoryId, page, limit },
+      req.user?.id
+    );
 
     return ApiResponse.paginated(res, result.foods, result.pagination);
   });

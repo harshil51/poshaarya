@@ -5,30 +5,45 @@ const { Helpers } = require('../../utils');
 const config = require('../../config/environment');
 
 class FoodService {
-  async searchFoods({ query, categoryId, page = 1, limit = 20 }) {
+  async searchFoods({ query, categoryId, page = 1, limit = 20 }, userId = null) {
     const prisma = database.getClient();
     const { skip } = Helpers.calculatePagination(page, limit);
 
-    const where = { isVerified: true, deletedAt: null };
+    const where = { deletedAt: null };
+
+    if (userId) {
+      where.OR = [{ isVerified: true }, { userId: userId }];
+    } else {
+      where.isVerified = true;
+    }
 
     if (query) {
-      where.OR = [
+      const searchConditions = [
         { name: { contains: query } },
         { brandName: { contains: query } },
       ];
+      if (where.OR) {
+        where.AND = [
+          { OR: where.OR },
+          { OR: searchConditions }
+        ];
+        delete where.OR;
+      } else {
+        where.OR = searchConditions;
+      }
     }
 
     if (categoryId) {
       where.categoryId = categoryId;
     }
 
-    const [foods, total] = await Promise.all([
+    const [foodsRaw, total] = await Promise.all([
       prisma.food.findMany({
         where,
         include: {
           category: { select: { id: true, name: true, slug: true } },
           foodVersions: {
-            where: { version: 1 },
+            orderBy: { version: 'desc' },
             take: 1,
             include: { nutritionalInfo: true },
           },
@@ -39,6 +54,18 @@ class FoodService {
       }),
       prisma.food.count({ where }),
     ]);
+
+    const foods = foodsRaw.map((food) => {
+      const nut = food.foodVersions?.[0]?.nutritionalInfo;
+      return {
+        ...food,
+        nutritionalInfo: nut || null,
+        calories: nut ? Number(nut.calories || 0) : 0,
+        proteinG: nut ? Number(nut.protein || 0) : 0,
+        carbsG: nut ? Number(nut.carbs || 0) : 0,
+        fatG: nut ? Number(nut.fat || 0) : 0,
+      };
+    });
 
     const pagination = Helpers.buildPaginationMeta(total, page, limit);
     return { foods, pagination };
@@ -69,11 +96,21 @@ class FoodService {
       throw new NotFoundError('Food not found');
     }
 
+    const nut = food.foodVersions?.[0]?.nutritionalInfo;
+    const formattedFood = {
+      ...food,
+      nutritionalInfo: nut || null,
+      calories: nut ? Number(nut.calories || 0) : 0,
+      proteinG: nut ? Number(nut.protein || 0) : 0,
+      carbsG: nut ? Number(nut.carbs || 0) : 0,
+      fatG: nut ? Number(nut.fat || 0) : 0,
+    };
+
     if (config.cache.enabled) {
-      await redisCache.set(cacheKey, food);
+      await redisCache.set(cacheKey, formattedFood);
     }
 
-    return food;
+    return formattedFood;
   }
 
   async createFood(data, userId) {
@@ -88,6 +125,7 @@ class FoodService {
         servingSize: data.servingSize || 100,
         servingUnit: data.servingUnit || 'g',
         imageUrl: data.imageUrl || null,
+        isVerified: true,
         userId: userId,
         createdBy: userId,
         foodVersions: {

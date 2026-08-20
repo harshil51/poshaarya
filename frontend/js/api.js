@@ -94,9 +94,25 @@ const api = {
     });
   },
 
+  async deleteMeal(mealId) {
+    return this.request(`/meals/${mealId}`, {
+      method: 'DELETE'
+    });
+  },
+
+  async removeMealItem(mealId, itemId) {
+    return this.request(`/meals/${mealId}/items/${itemId}`, {
+      method: 'DELETE'
+    });
+  },
+
   // ─── Foods ───────────────────────────────────────────────
-  async searchFoods(query) {
-    return this.request(`/food/search?query=${encodeURIComponent(query)}`);
+  async searchFoods(query = '', categoryId = '') {
+    const q = [];
+    if (query) q.push(`query=${encodeURIComponent(query)}`);
+    if (categoryId) q.push(`categoryId=${encodeURIComponent(categoryId)}`);
+    q.push('limit=50');
+    return this.request(`/food/search?${q.join('&')}`);
   },
 
   async getRecentFoods() {
@@ -107,9 +123,65 @@ const api = {
     return this.request(`/food/${id}`);
   },
 
+  async getFoodCategories() {
+    return this.request('/food/categories');
+  },
+
+  async createFood(foodData) {
+    return this.request('/food', {
+      method: 'POST',
+      body: JSON.stringify(foodData)
+    });
+  },
+
   // ─── Exercises ───────────────────────────────────────────
   async getExercises(date) {
     const dateStr = date ? `?date=${date}` : '';
     return this.request(`/exercises${dateStr}`);
+  },
+
+  // ─── Analytics & Range Queries ────────────────────────────
+  async getCalorieRange(startDate, endDate) {
+    const q = [];
+    if (startDate) q.push(`startDate=${encodeURIComponent(startDate)}`);
+    if (endDate) q.push(`endDate=${encodeURIComponent(endDate)}`);
+    q.push('limit=100');
+    return this.request(`/daily-calories/range?${q.join('&')}`);
+  },
+
+  async getMealsRange(startDate, endDate) {
+    const q = [];
+    if (startDate) q.push(`startDate=${encodeURIComponent(startDate)}`);
+    if (endDate) q.push(`endDate=${encodeURIComponent(endDate)}`);
+    q.push('limit=100');
+    return this.request(`/meals?${q.join('&')}`);
+  },
+
+  async getExerciseLogsRange(startDate, endDate) {
+    const q = [];
+    if (startDate) q.push(`startDate=${encodeURIComponent(startDate)}`);
+    if (endDate) q.push(`endDate=${encodeURIComponent(endDate)}`);
+    q.push('limit=100');
+    return this.request(`/exercises/logs?${q.join('&')}`);
+  },
+
+  async getWeightHistory(startDate, endDate) {
+    const q = [];
+    if (startDate) q.push(`startDate=${encodeURIComponent(startDate)}`);
+    if (endDate) q.push(`endDate=${encodeURIComponent(endDate)}`);
+    q.push('limit=100');
+    return this.request(`/weight/history?${q.join('&')}`);
+  },
+
+  async getWaterLogsRange(startDate, endDate) {
+    const q = [];
+    if (startDate) q.push(`startDate=${encodeURIComponent(startDate)}`);
+    if (endDate) q.push(`endDate=${encodeURIComponent(endDate)}`);
+    q.push('limit=100');
+    return this.request(`/water?${q.join('&')}`);
+  },
+
+  async getActiveGoals() {
+    return this.request('/goals/active');
   }
 };

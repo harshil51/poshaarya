@@ -867,6 +867,53 @@
       color: var(--ink-1);
     }
 
+    /* ── Analytics States (Loading, Empty, Error) ── */
+    .state-banner {
+      padding: 1.25rem 1.5rem;
+      border-radius: var(--r-xl);
+      text-align: center;
+      margin-bottom: var(--sp-5);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: .6rem;
+    }
+    .state-banner.error {
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      background: rgba(239, 68, 68, 0.08);
+      color: #f87171;
+    }
+    .state-banner.empty {
+      border: 1px dashed var(--glass-border);
+      background: var(--glass);
+      color: var(--ink-2);
+    }
+    .state-btn {
+      padding: .4rem 1rem;
+      border-radius: var(--r-full);
+      background: var(--emerald);
+      color: #04140d;
+      font-size: .8rem;
+      font-weight: 600;
+      transition: all .2s;
+    }
+    .state-btn:hover {
+      opacity: .9;
+      transform: translateY(-1px);
+    }
+    .loading-spinner {
+      width: 26px;
+      height: 26px;
+      border: 3px solid rgba(255, 255, 255, 0.15);
+      border-top-color: var(--emerald);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
     /* focus visibility */
     a:focus-visible,
     button:focus-visible {
@@ -990,17 +1037,19 @@
     <div class="page-content">
 
       <div class="tabs glass">
-        <button class="tab active">Daily</button>
-        <button class="tab">Weekly</button>
-        <button class="tab">Monthly</button>
-        <button class="tab">Yearly</button>
+        <button class="tab active" data-range="daily">Daily</button>
+        <button class="tab" data-range="weekly">Weekly</button>
+        <button class="tab" data-range="monthly">Monthly</button>
+        <button class="tab" data-range="yearly">Yearly</button>
       </div>
+
+      <div id="analyticsStatusContainer"></div>
 
       <div class="grid grid-2 mb-5">
         <div class="glass tilt panel">
           <div class="panel-head">
             <h3 class="panel-title">Calorie Trends</h3>
-            <span class="panel-tag">KCAL / DAY</span>
+            <span class="panel-tag">KCAL / PERIOD</span>
           </div>
           <div class="chart-wrap"><canvas id="analyticsCalorieChart"></canvas></div>
         </div>
@@ -1016,33 +1065,33 @@
       <div class="grid grid-3 mb-5">
         <div class="glass tilt ring-card">
           <div class="ring-top">
-            <div class="ring" style="--pct:62;--c:var(--sapphire);"><span class="ring-val">62%</span></div>
+            <div class="ring" id="ringProtein" style="--pct:0;--c:var(--sapphire);"><span class="ring-val" id="ringProteinVal">0%</span></div>
             <div>
               <div class="macro-name">Protein</div>
-              <div class="macro-goal">Goal 120g</div>
+              <div class="macro-goal" id="ringProteinGoal">Goal 120g</div>
             </div>
           </div>
-          <div class="macro-amount" style="color:var(--sapphire);">75g</div>
+          <div class="macro-amount" id="ringProteinAmount" style="color:var(--sapphire);">0g</div>
         </div>
         <div class="glass tilt ring-card">
           <div class="ring-top">
-            <div class="ring" style="--pct:72;--c:var(--citrus);"><span class="ring-val">72%</span></div>
+            <div class="ring" id="ringCarbs" style="--pct:0;--c:var(--citrus);"><span class="ring-val" id="ringCarbsVal">0%</span></div>
             <div>
               <div class="macro-name">Carbs</div>
-              <div class="macro-goal">Goal 250g</div>
+              <div class="macro-goal" id="ringCarbsGoal">Goal 250g</div>
             </div>
           </div>
-          <div class="macro-amount" style="color:var(--citrus);">180g</div>
+          <div class="macro-amount" id="ringCarbsAmount" style="color:var(--citrus);">0g</div>
         </div>
         <div class="glass tilt ring-card">
           <div class="ring-top">
-            <div class="ring" style="--pct:56;--c:var(--teal);"><span class="ring-val">56%</span></div>
+            <div class="ring" id="ringFat" style="--pct:0;--c:var(--teal);"><span class="ring-val" id="ringFatVal">0%</span></div>
             <div>
               <div class="macro-name">Fat</div>
-              <div class="macro-goal">Goal 80g</div>
+              <div class="macro-goal" id="ringFatGoal">Goal 65g</div>
             </div>
           </div>
-          <div class="macro-amount" style="color:var(--teal);">45g</div>
+          <div class="macro-amount" id="ringFatAmount" style="color:var(--teal);">0g</div>
         </div>
       </div>
 
@@ -1052,35 +1101,35 @@
             <h3 class="panel-title">Vitamin &amp; Mineral Intake</h3>
             <span class="panel-tag">% RDA</span>
           </div>
-          <div>
+          <div id="nutrientContainer">
             <div class="nutrient">
-              <div class="nutrient-top"><span>Vitamin C</span><span class="nutrient-pct">65%</span></div>
+              <div class="nutrient-top"><span>Vitamin C</span><span class="nutrient-pct">0%</span></div>
               <div class="nutrient-track">
-                <div class="nutrient-fill" style="width:65%;background:var(--emerald);color:var(--emerald);"></div>
+                <div class="nutrient-fill" style="width:0%;background:var(--emerald);color:var(--emerald);"></div>
               </div>
             </div>
             <div class="nutrient">
-              <div class="nutrient-top"><span>Vitamin D</span><span class="nutrient-pct">30%</span></div>
+              <div class="nutrient-top"><span>Vitamin D</span><span class="nutrient-pct">0%</span></div>
               <div class="nutrient-track">
-                <div class="nutrient-fill" style="width:30%;background:var(--citrus);color:var(--citrus);"></div>
+                <div class="nutrient-fill" style="width:0%;background:var(--citrus);color:var(--citrus);"></div>
               </div>
             </div>
             <div class="nutrient">
-              <div class="nutrient-top"><span>Iron</span><span class="nutrient-pct">70%</span></div>
+              <div class="nutrient-top"><span>Iron</span><span class="nutrient-pct">0%</span></div>
               <div class="nutrient-track">
-                <div class="nutrient-fill" style="width:70%;background:var(--rose);color:var(--rose);"></div>
+                <div class="nutrient-fill" style="width:0%;background:var(--rose);color:var(--rose);"></div>
               </div>
             </div>
             <div class="nutrient">
-              <div class="nutrient-top"><span>Calcium</span><span class="nutrient-pct">45%</span></div>
+              <div class="nutrient-top"><span>Calcium</span><span class="nutrient-pct">0%</span></div>
               <div class="nutrient-track">
-                <div class="nutrient-fill" style="width:45%;background:var(--teal);color:var(--teal);"></div>
+                <div class="nutrient-fill" style="width:0%;background:var(--teal);color:var(--teal);"></div>
               </div>
             </div>
             <div class="nutrient">
-              <div class="nutrient-top"><span>Vitamin B12</span><span class="nutrient-pct">55%</span></div>
+              <div class="nutrient-top"><span>Vitamin B12</span><span class="nutrient-pct">0%</span></div>
               <div class="nutrient-track">
-                <div class="nutrient-fill" style="width:55%;background:var(--sapphire);color:var(--sapphire);"></div>
+                <div class="nutrient-fill" style="width:0%;background:var(--sapphire);color:var(--sapphire);"></div>
               </div>
             </div>
           </div>
@@ -1088,39 +1137,39 @@
 
         <div class="glass tilt panel">
           <div class="panel-head">
-            <h3 class="panel-title">Weekly Summary</h3>
-            <span class="panel-tag">7-DAY</span>
+            <h3 class="panel-title" id="summaryTitle">Weekly Summary</h3>
+            <span class="panel-tag" id="summaryTag">7-DAY</span>
           </div>
           <div>
             <div class="summary-row">
               <div class="summary-label"><span class="summary-dot"
                   style="color:var(--emerald);background:var(--emerald);"></span>Total Calories Consumed</div>
-              <span class="summary-val">12,775 kcal</span>
+              <span class="summary-val" id="sumConsumed">0 kcal</span>
             </div>
             <div class="summary-row">
               <div class="summary-label"><span class="summary-dot"
                   style="color:var(--citrus);background:var(--citrus);"></span>Total Calories Burned</div>
-              <span class="summary-val">3,240 kcal</span>
+              <span class="summary-val" id="sumBurned">0 kcal</span>
             </div>
             <div class="summary-row">
               <div class="summary-label"><span class="summary-dot"
                   style="color:var(--teal);background:var(--teal);"></span>Net Calories</div>
-              <span class="summary-val" style="color:var(--emerald);">9,535 kcal</span>
+              <span class="summary-val" id="sumNet" style="color:var(--emerald);">0 kcal</span>
             </div>
             <div class="summary-row">
               <div class="summary-label"><span class="summary-dot"
                   style="color:var(--sapphire);background:var(--sapphire);"></span>Avg Daily Water</div>
-              <span class="summary-val">1.6L</span>
+              <span class="summary-val" id="sumWater">0.0L</span>
             </div>
             <div class="summary-row">
               <div class="summary-label"><span class="summary-dot"
                   style="color:var(--rose);background:var(--rose);"></span>Workouts Completed</div>
-              <span class="summary-val">5 sessions</span>
+              <span class="summary-val" id="sumWorkouts">0 sessions</span>
             </div>
             <div class="summary-row">
               <div class="summary-label"><span class="summary-dot"
                   style="color:var(--lime);background:var(--lime);"></span>Weight Change</div>
-              <span class="summary-val" style="color:var(--emerald);">-0.3 kg</span>
+              <span class="summary-val" id="sumWeightChange" style="color:var(--emerald);">0.0 kg</span>
             </div>
           </div>
         </div>
@@ -1155,46 +1204,392 @@
         });
       });
     })();
-
-    /* ─── Charts ─── */
-    document.addEventListener('DOMContentLoaded', function () {
-      var textColor = getComputedStyle(document.documentElement).getPropertyValue('--ink-2').trim();
-      var gridColor = 'rgba(255,255,255,.08)';
-
-      new Chart(document.getElementById('analyticsCalorieChart'), {
-        type: 'bar',
-        data: {
-          labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
-          datasets: [
-            { label: 'Consumed', data: [1850, 2100, 1650, 1980, 1450, 2200, 1750], backgroundColor: '#34d399', borderRadius: 6, borderSkipped: false },
-            { label: 'Burned', data: [320, 450, 280, 380, 320, 520, 300], backgroundColor: '#f59e0b', borderRadius: 6, borderSkipped: false }
-          ]
-        },
-        options: {
-          responsive: true, maintainAspectRatio: false,
-          plugins: { legend: { position: 'top', labels: { usePointStyle: true, color: textColor, font: { family: 'Inter' } } } },
-          scales: {
-            x: { grid: { display: false }, ticks: { color: textColor } },
-            y: { beginAtZero: true, grid: { color: gridColor }, ticks: { color: textColor } }
-          }
-        }
-      });
-
-      new Chart(document.getElementById('analyticsMacroChart'), {
-        type: 'doughnut',
-        data: {
-          labels: ['Protein', 'Carbs', 'Fat'],
-          datasets: [{ data: [75, 180, 45], backgroundColor: ['#60a5fa', '#f59e0b', '#2dd4bf'], borderWidth: 0, hoverOffset: 8 }]
-        },
-        options: {
-          responsive: true, maintainAspectRatio: false, cutout: '68%',
-          plugins: { legend: { position: 'right', labels: { usePointStyle: true, padding: 20, color: textColor, font: { family: 'Inter' } } } }
-        }
-      });
-    });
+  </script>
 
   <script src="/js/api.js"></script>
   <script>
+    let calorieChart = null;
+    let macroChart = null;
+    let currentRange = 'daily';
+
+    function formatDateISO(d) {
+      const year = d.getFullYear();
+      const month = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${year}-${month}-${day}`;
+    }
+
+    function getRangeDates(range) {
+      const end = new Date();
+      const start = new Date();
+      if (range === 'daily') {
+        start.setDate(end.getDate() - 6);
+      } else if (range === 'weekly') {
+        start.setDate(end.getDate() - 27);
+      } else if (range === 'monthly') {
+        start.setMonth(end.getMonth() - 5);
+        start.setDate(1);
+      } else if (range === 'yearly') {
+        start.setMonth(end.getMonth() - 11);
+        start.setDate(1);
+      }
+      start.setHours(0, 0, 0, 0);
+      end.setHours(23, 59, 59, 999);
+      return { start, end };
+    }
+
+    async function loadAnalytics(range = 'daily') {
+      currentRange = range;
+      const statusContainer = document.getElementById('analyticsStatusContainer');
+      if (statusContainer) {
+        statusContainer.innerHTML = `
+          <div class="state-banner glass">
+            <div class="loading-spinner"></div>
+            <span style="font-size: .85rem; color: var(--ink-2);">Fetching your live analytics data...</span>
+          </div>
+        `;
+      }
+
+      const { start, end } = getRangeDates(range);
+      const startISO = formatDateISO(start);
+      const endISO = formatDateISO(end);
+
+      try {
+        const [mealsRes, exercisesRes, waterRes, weightRes, profileRes] = await Promise.allSettled([
+          api.getMealsRange(startISO, endISO),
+          api.getExerciseLogsRange(startISO, endISO),
+          api.getWaterLogsRange(startISO, endISO),
+          api.getWeightHistory(startISO, endISO),
+          api.getFitnessProfile()
+        ]);
+
+        const meals = (mealsRes.status === 'fulfilled' && mealsRes.value?.data?.meals) ? mealsRes.value.data.meals : [];
+        const exercises = (exercisesRes.status === 'fulfilled' && exercisesRes.value?.data?.logs) ? exercisesRes.value.data.logs : [];
+        const waterLogs = (waterRes.status === 'fulfilled' && waterRes.value?.data?.records) ? waterRes.value.data.records : 
+                         ((waterRes.status === 'fulfilled' && Array.isArray(waterRes.value?.data)) ? waterRes.value.data : []);
+        const weightLogs = (weightRes.status === 'fulfilled' && weightRes.value?.data?.history) ? weightRes.value.data.history : 
+                          ((weightRes.status === 'fulfilled' && weightRes.value?.data?.records) ? weightRes.value.data.records : 
+                          ((weightRes.status === 'fulfilled' && Array.isArray(weightRes.value?.data)) ? weightRes.value.data : []));
+        const fitnessProfile = (profileRes.status === 'fulfilled' && profileRes.value?.data?.profile) ? profileRes.value.data.profile : {};
+
+        // Calculate macro goals based on TDEE
+        const dailyCaloriesTarget = Number(fitnessProfile.tdee) || 2000;
+        const dailyProteinGoal = Math.round((dailyCaloriesTarget * 0.25) / 4);
+        const dailyCarbsGoal = Math.round((dailyCaloriesTarget * 0.50) / 4);
+        const dailyFatGoal = Math.round((dailyCaloriesTarget * 0.25) / 9);
+
+        let labels = [];
+        let consumedBuckets = [];
+        let burnedBuckets = [];
+
+        let totalConsumed = 0;
+        let totalBurned = 0;
+        let totalProtein = 0;
+        let totalCarbs = 0;
+        let totalFat = 0;
+        let totalWaterMl = 0;
+
+        let vitC = 0, vitD = 0, iron = 0, calcium = 0, vitB12 = 0;
+
+        if (range === 'daily') {
+          for (let i = 0; i < 7; i++) {
+            const d = new Date(start);
+            d.setDate(d.getDate() + i);
+            const dayName = d.toLocaleDateString('en-US', { weekday: 'short' });
+            const dateKey = formatDateISO(d);
+            labels.push(dayName);
+            consumedBuckets.push(0);
+            burnedBuckets.push(0);
+
+            const dayMeals = meals.filter(m => formatDateISO(new Date(m.mealDate)) === dateKey);
+            dayMeals.forEach(m => {
+              const cal = Number(m.totalCalories || 0);
+              consumedBuckets[i] += cal;
+              totalConsumed += cal;
+              totalProtein += Number(m.totalProtein || 0);
+              totalCarbs += Number(m.totalCarbs || 0);
+              totalFat += Number(m.totalFat || 0);
+
+              if (m.mealItems) {
+                m.mealItems.forEach(item => {
+                  const nut = item.foodVersion?.nutritionalInfo;
+                  if (nut) {
+                    const qty = Number(item.quantity || 1);
+                    vitC += Number(nut.vitaminC || 0) * qty;
+                    vitD += Number(nut.vitaminD || 0) * qty;
+                    iron += Number(nut.iron || 0) * qty;
+                    calcium += Number(nut.calcium || 0) * qty;
+                    vitB12 += Number(nut.vitaminB12 || 0) * qty;
+                  }
+                });
+              }
+            });
+
+            const dayEx = exercises.filter(e => formatDateISO(new Date(e.logDate)) === dateKey);
+            dayEx.forEach(e => {
+              const burned = Number(e.caloriesBurned || 0);
+              burnedBuckets[i] += burned;
+              totalBurned += burned;
+            });
+          }
+        } else if (range === 'weekly') {
+          for (let w = 0; w < 4; w++) {
+            labels.push(`Week ${w + 1}`);
+            consumedBuckets.push(0);
+            burnedBuckets.push(0);
+
+            const wStart = new Date(start);
+            wStart.setDate(wStart.getDate() + (w * 7));
+            const wEnd = new Date(wStart);
+            wEnd.setDate(wEnd.getDate() + 6);
+            wEnd.setHours(23, 59, 59, 999);
+
+            const weekMeals = meals.filter(m => {
+              const d = new Date(m.mealDate);
+              return d >= wStart && d <= wEnd;
+            });
+            weekMeals.forEach(m => {
+              const cal = Number(m.totalCalories || 0);
+              consumedBuckets[w] += cal;
+              totalConsumed += cal;
+              totalProtein += Number(m.totalProtein || 0);
+              totalCarbs += Number(m.totalCarbs || 0);
+              totalFat += Number(m.totalFat || 0);
+            });
+
+            const weekEx = exercises.filter(e => {
+              const d = new Date(e.logDate);
+              return d >= wStart && d <= wEnd;
+            });
+            weekEx.forEach(e => {
+              const burned = Number(e.caloriesBurned || 0);
+              burnedBuckets[w] += burned;
+              totalBurned += burned;
+            });
+          }
+        } else if (range === 'monthly' || range === 'yearly') {
+          const monthCount = range === 'monthly' ? 6 : 12;
+          for (let m = 0; m < monthCount; m++) {
+            const mDate = new Date(start);
+            mDate.setMonth(mDate.getMonth() + m);
+            const mLabel = mDate.toLocaleDateString('en-US', { month: 'short' });
+            labels.push(mLabel);
+            consumedBuckets.push(0);
+            burnedBuckets.push(0);
+
+            const year = mDate.getFullYear();
+            const monthIndex = mDate.getMonth();
+
+            const monthMeals = meals.filter(item => {
+              const d = new Date(item.mealDate);
+              return d.getFullYear() === year && d.getMonth() === monthIndex;
+            });
+            monthMeals.forEach(item => {
+              const cal = Number(item.totalCalories || 0);
+              consumedBuckets[m] += cal;
+              totalConsumed += cal;
+              totalProtein += Number(item.totalProtein || 0);
+              totalCarbs += Number(item.totalCarbs || 0);
+              totalFat += Number(item.totalFat || 0);
+            });
+
+            const monthEx = exercises.filter(item => {
+              const d = new Date(item.logDate);
+              return d.getFullYear() === year && d.getMonth() === monthIndex;
+            });
+            monthEx.forEach(item => {
+              const burned = Number(item.caloriesBurned || 0);
+              burnedBuckets[m] += burned;
+              totalBurned += burned;
+            });
+          }
+        }
+
+        waterLogs.forEach(w => {
+          totalWaterMl += Number(w.amountMl || 0);
+        });
+
+        const totalDays = Math.max(1, Math.round((end - start) / (1000 * 60 * 60 * 24)));
+        const avgWaterL = (totalWaterMl / 1000 / totalDays).toFixed(1);
+
+        let weightChangeStr = '0.0 kg';
+        if (weightLogs.length > 0) {
+          const sorted = [...weightLogs].sort((a, b) => new Date(a.logDate || a.date) - new Date(b.logDate || b.date));
+          const firstW = Number(sorted[0].weightKg);
+          const lastW = Number(sorted[sorted.length - 1].weightKg);
+          const diff = (lastW - firstW).toFixed(1);
+          weightChangeStr = diff > 0 ? `+${diff} kg` : `${diff} kg`;
+        }
+
+        updateCharts(labels, consumedBuckets, burnedBuckets, totalProtein, totalCarbs, totalFat);
+
+        const avgDailyProtein = Math.round(totalProtein / totalDays);
+        const avgDailyCarbs = Math.round(totalCarbs / totalDays);
+        const avgDailyFat = Math.round(totalFat / totalDays);
+
+        updateRing('Protein', avgDailyProtein, dailyProteinGoal, 'ringProteinVal', 'ringProteinGoal', 'ringProteinAmount', 'ringProtein');
+        updateRing('Carbs', avgDailyCarbs, dailyCarbsGoal, 'ringCarbsVal', 'ringCarbsGoal', 'ringCarbsAmount', 'ringCarbs');
+        updateRing('Fat', avgDailyFat, dailyFatGoal, 'ringFatVal', 'ringFatGoal', 'ringFatAmount', 'ringFat');
+
+        updateNutrients(vitC, vitD, iron, calcium, vitB12, totalDays);
+
+        const netCalories = totalConsumed - totalBurned;
+        const tagMap = { daily: '7-DAY', weekly: '28-DAY', monthly: '6-MONTH', yearly: '12-MONTH' };
+        const titleMap = { daily: 'Weekly Summary', weekly: 'Monthly Summary', monthly: '6-Month Summary', yearly: 'Annual Summary' };
+        
+        document.getElementById('summaryTag').textContent = tagMap[range] || '7-DAY';
+        document.getElementById('summaryTitle').textContent = titleMap[range] || 'Weekly Summary';
+        document.getElementById('sumConsumed').textContent = `${Math.round(totalConsumed).toLocaleString()} kcal`;
+        document.getElementById('sumBurned').textContent = `${Math.round(totalBurned).toLocaleString()} kcal`;
+        
+        const sumNetEl = document.getElementById('sumNet');
+        sumNetEl.textContent = `${Math.round(netCalories).toLocaleString()} kcal`;
+        sumNetEl.style.color = netCalories >= 0 ? 'var(--emerald)' : 'var(--citrus)';
+
+        document.getElementById('sumWater').textContent = `${avgWaterL}L`;
+        document.getElementById('sumWorkouts').textContent = `${exercises.length} sessions`;
+        document.getElementById('sumWeightChange').textContent = weightChangeStr;
+
+        const hasAnyData = totalConsumed > 0 || totalBurned > 0 || exercises.length > 0 || totalWaterMl > 0 || weightLogs.length > 0;
+        if (!hasAnyData) {
+          if (statusContainer) {
+            statusContainer.innerHTML = `
+              <div class="state-banner empty glass">
+                <div style="font-size: 1.5rem;">📊</div>
+                <strong style="font-size: 0.95rem; color: var(--ink-0);">No activity recorded for this period yet</strong>
+                <span style="font-size: 0.8rem; color: var(--ink-2);">Log your daily meals, exercises, water, or weight to generate real-time analytics.</span>
+              </div>
+            `;
+          }
+        } else {
+          if (statusContainer) statusContainer.innerHTML = '';
+        }
+
+      } catch (err) {
+        console.error('Failed to load analytics:', err);
+        if (statusContainer) {
+          statusContainer.innerHTML = `
+            <div class="state-banner error glass">
+              <strong style="font-size: 0.95rem;">Unable to load analytics data</strong>
+              <span style="font-size: 0.8rem;">Please check your connection and try again.</span>
+              <button class="state-btn" onclick="loadAnalytics('${range}')">Retry</button>
+            </div>
+          `;
+        }
+      }
+    }
+
+    function updateRing(name, val, goal, valId, goalId, amountId, ringId) {
+      const pct = goal > 0 ? Math.min(100, Math.round((val / goal) * 100)) : 0;
+      const ringEl = document.getElementById(ringId);
+      if (ringEl) ringEl.style.setProperty('--pct', pct);
+      const valEl = document.getElementById(valId);
+      if (valEl) valEl.textContent = `${pct}%`;
+      const goalEl = document.getElementById(goalId);
+      if (goalEl) goalEl.textContent = `Goal ${goal}g`;
+      const amountEl = document.getElementById(amountId);
+      if (amountEl) amountEl.textContent = `${val}g`;
+    }
+
+    function updateNutrients(vitC, vitD, iron, calcium, vitB12, days) {
+      const vitCPct = Math.min(100, Math.round((vitC / days / 90) * 100)) || 0;
+      const vitDPct = Math.min(100, Math.round((vitD / days / 15) * 100)) || 0;
+      const ironPct = Math.min(100, Math.round((iron / days / 18) * 100)) || 0;
+      const calcPct = Math.min(100, Math.round((calcium / days / 1000) * 100)) || 0;
+      const b12Pct = Math.min(100, Math.round((vitB12 / days / 2.4) * 100)) || 0;
+
+      const nutContainer = document.getElementById('nutrientContainer');
+      if (!nutContainer) return;
+
+      nutContainer.innerHTML = `
+        <div class="nutrient">
+          <div class="nutrient-top"><span>Vitamin C</span><span class="nutrient-pct">${vitCPct}%</span></div>
+          <div class="nutrient-track">
+            <div class="nutrient-fill" style="width:${vitCPct}%;background:var(--emerald);color:var(--emerald);"></div>
+          </div>
+        </div>
+        <div class="nutrient">
+          <div class="nutrient-top"><span>Vitamin D</span><span class="nutrient-pct">${vitDPct}%</span></div>
+          <div class="nutrient-track">
+            <div class="nutrient-fill" style="width:${vitDPct}%;background:var(--citrus);color:var(--citrus);"></div>
+          </div>
+        </div>
+        <div class="nutrient">
+          <div class="nutrient-top"><span>Iron</span><span class="nutrient-pct">${ironPct}%</span></div>
+          <div class="nutrient-track">
+            <div class="nutrient-fill" style="width:${ironPct}%;background:var(--rose);color:var(--rose);"></div>
+          </div>
+        </div>
+        <div class="nutrient">
+          <div class="nutrient-top"><span>Calcium</span><span class="nutrient-pct">${calcPct}%</span></div>
+          <div class="nutrient-track">
+            <div class="nutrient-fill" style="width:${calcPct}%;background:var(--teal);color:var(--teal);"></div>
+          </div>
+        </div>
+        <div class="nutrient">
+          <div class="nutrient-top"><span>Vitamin B12</span><span class="nutrient-pct">${b12Pct}%</span></div>
+          <div class="nutrient-track">
+            <div class="nutrient-fill" style="width:${b12Pct}%;background:var(--sapphire);color:var(--sapphire);"></div>
+          </div>
+        </div>
+      `;
+    }
+
+    function updateCharts(labels, consumed, burned, protein, carbs, fat) {
+      const textColor = getComputedStyle(document.documentElement).getPropertyValue('--ink-2').trim() || '#8790a8';
+      const gridColor = 'rgba(255,255,255,.08)';
+
+      const calCanvas = document.getElementById('analyticsCalorieChart');
+      if (calCanvas) {
+        if (calorieChart) {
+          calorieChart.data.labels = labels;
+          calorieChart.data.datasets[0].data = consumed;
+          calorieChart.data.datasets[1].data = burned;
+          calorieChart.update();
+        } else {
+          calorieChart = new Chart(calCanvas, {
+            type: 'bar',
+            data: {
+              labels,
+              datasets: [
+                { label: 'Consumed', data: consumed, backgroundColor: '#34d399', borderRadius: 6, borderSkipped: false },
+                { label: 'Burned', data: burned, backgroundColor: '#f59e0b', borderRadius: 6, borderSkipped: false }
+              ]
+            },
+            options: {
+              responsive: true, maintainAspectRatio: false,
+              plugins: { legend: { position: 'top', labels: { usePointStyle: true, color: textColor, font: { family: 'Inter' } } } },
+              scales: {
+                x: { grid: { display: false }, ticks: { color: textColor } },
+                y: { beginAtZero: true, grid: { color: gridColor }, ticks: { color: textColor } }
+              }
+            }
+          });
+        }
+      }
+
+      const macroCanvas = document.getElementById('analyticsMacroChart');
+      if (macroCanvas) {
+        const macroData = [Math.round(protein), Math.round(carbs), Math.round(fat)];
+        if (macroChart) {
+          macroChart.data.datasets[0].data = macroData;
+          macroChart.update();
+        } else {
+          macroChart = new Chart(macroCanvas, {
+            type: 'doughnut',
+            data: {
+              labels: ['Protein', 'Carbs', 'Fat'],
+              datasets: [{ data: macroData, backgroundColor: ['#60a5fa', '#f59e0b', '#2dd4bf'], borderWidth: 0, hoverOffset: 8 }]
+            },
+            options: {
+              responsive: true, maintainAspectRatio: false, cutout: '68%',
+              plugins: { legend: { position: 'right', labels: { usePointStyle: true, padding: 20, color: textColor, font: { family: 'Inter' } } } }
+            }
+          });
+        }
+      }
+    }
+
     async function initPageUser() {
       try {
         const { data: { user } } = await api.getMe();
@@ -1216,7 +1611,22 @@
         }
       } catch(e) {}
     }
-    document.addEventListener('DOMContentLoaded', initPageUser);
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initPageUser();
+
+      const tabBtns = document.querySelectorAll('.tabs .tab');
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          tabBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const range = btn.getAttribute('data-range') || btn.textContent.toLowerCase().trim();
+          loadAnalytics(range);
+        });
+      });
+
+      loadAnalytics('daily');
+    });
 
     // avatar dropdown
     const avatarBtn = document.getElementById('avatarBtn');

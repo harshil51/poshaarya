@@ -99,10 +99,10 @@ class MealService {
 
     if (data.items && data.items.length > 0) {
       for (const itemData of data.items) {
-        const calories = itemData.calories || 0;
-        const protein = itemData.protein || 0;
-        const carbs = itemData.carbs || 0;
-        const fat = itemData.fat || 0;
+        let calories = itemData.calories || 0;
+        let protein = itemData.protein || 0;
+        let carbs = itemData.carbs || 0;
+        let fat = itemData.fat || 0;
 
         let foodVersionId = itemData.foodVersionId || null;
         let recipeVersionId = itemData.recipeVersionId || null;
@@ -110,10 +110,19 @@ class MealService {
         if (itemData.foodId && !foodVersionId) {
           const food = await prisma.food.findUnique({
             where: { id: itemData.foodId },
-            include: { foodVersions: { orderBy: { version: 'desc' }, take: 1 } }
+            include: { foodVersions: { orderBy: { version: 'desc' }, take: 1, include: { nutritionalInfo: true } } }
           });
           if (food && food.foodVersions.length > 0) {
-            foodVersionId = food.foodVersions[0].id;
+            const version = food.foodVersions[0];
+            foodVersionId = version.id;
+            const nut = version.nutritionalInfo;
+            if (nut && (!calories && !protein && !carbs && !fat)) {
+              const qty = itemData.quantity || 1;
+              calories = Number(nut.calories || 0) * qty;
+              protein = Number(nut.protein || 0) * qty;
+              carbs = Number(nut.carbs || 0) * qty;
+              fat = Number(nut.fat || 0) * qty;
+            }
           }
         }
 
@@ -121,7 +130,7 @@ class MealService {
           foodVersionId,
           recipeVersionId,
           quantity: itemData.quantity || 1,
-          unit: itemData.unit || 'g',
+          unit: itemData.unit || 'serving',
           calories,
           protein,
           carbs,

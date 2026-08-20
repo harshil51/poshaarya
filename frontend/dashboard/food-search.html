@@ -711,6 +711,154 @@
       margin: 38px 4px 14px;
     }
 
+    /* ============ MODALS & FORMS ============ */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(10, 14, 26, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity .25s var(--ease), visibility .25s var(--ease);
+      padding: 20px;
+    }
+    .modal-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+    .modal-card {
+      width: 100%;
+      max-width: 500px;
+      background: linear-gradient(155deg, rgba(20, 28, 55, 0.96), rgba(13, 19, 38, 0.96));
+      border: 1px solid var(--glass-border-hi);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.85);
+      transform: translateY(12px) scale(0.97);
+      transition: transform .25s var(--ease);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    [data-theme="light"] .modal-card {
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.98), rgba(240, 244, 255, 0.98));
+    }
+    .modal-overlay.active .modal-card {
+      transform: translateY(0) scale(1);
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--glass-border);
+      padding-bottom: 14px;
+    }
+    .modal-title {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: 20px;
+    }
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-fill);
+      color: var(--ink-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      transition: all .2s;
+      cursor: pointer;
+    }
+    .modal-close:hover {
+      background: var(--glass-fill-strong);
+      color: var(--ink-0);
+    }
+    .form-group {
+      margin-bottom: 16px;
+    }
+    .form-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-2);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+    .form-input, .form-select {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--glass-border-hi);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--ink-0);
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+      transition: border-color .2s;
+    }
+    [data-theme="light"] .form-input, [data-theme="light"] .form-select {
+      background: rgba(0, 0, 0, 0.03);
+    }
+    .form-input:focus, .form-select:focus {
+      border-color: var(--calorie-a);
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .btn-submit {
+      width: 100%;
+      padding: 13px;
+      border-radius: 14px;
+      border: none;
+      background: linear-gradient(135deg, var(--calorie-a), var(--calorie-b));
+      color: #04140d;
+      font-weight: 700;
+      font-size: 14.5px;
+      margin-top: 8px;
+      transition: all .2s var(--ease);
+      cursor: pointer;
+    }
+    .btn-submit:hover {
+      box-shadow: 0 8px 20px -6px rgba(52, 211, 153, 0.6);
+      transform: translateY(-1px);
+    }
+    .macro-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+      background: var(--glass-fill-strong);
+      padding: 14px;
+      border-radius: 14px;
+      border: 1px solid var(--glass-border);
+    }
+    .macro-box {
+      text-align: center;
+    }
+    .macro-box .val {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--ink-0);
+    }
+    .macro-box .lbl {
+      font-size: 10.5px;
+      color: var(--ink-3);
+      margin-top: 2px;
+      text-transform: uppercase;
+    }
+
     /* ============ STAT GRID ============ */
     .stat-grid {
       display: grid;
@@ -736,6 +884,7 @@
       overflow: hidden;
       transition: transform .35s var(--ease), box-shadow .35s var(--ease);
       will-change: transform;
+      cursor: pointer;
     }
 
     .stat-card:hover {
@@ -1276,137 +1425,39 @@
             <path d="M21 21l-4.3-4.3" />
           </svg>
           <input type="text" id="foodSearchInput" placeholder="e.g. biryani, dal, idli, butter chicken…">
-        </div>
-
-        <div class="chip-row">
-          <button class="chip">Dal</button>
-          <button class="chip">Rice</button>
-          <button class="chip">Roti</button>
-          <button class="chip">Poha</button>
-          <button class="chip">Dosa</button>
-          <button class="chip">Chicken</button>
-          <button class="chip">Paneer</button>
-          <button class="chip">📷 Scan barcode</button>
+           <div class="chip-row" id="categoryChips">
+          <button class="chip active" data-category="">All</button>
+          <button class="chip" data-query="Roti">Roti</button>
+          <button class="chip" data-query="Rice">Rice</button>
+          <button class="chip" data-query="Dal">Dal</button>
+          <button class="chip" data-query="Dosa">Dosa</button>
+          <button class="chip" data-query="Chicken">Chicken</button>
+          <button class="chip" data-query="Paneer">Paneer</button>
+          <button class="chip" style="background:var(--calorie-a);color:#04140d;font-weight:700;" onclick="openCustomFoodModal()">+ Custom Food</button>
         </div>
       </div>
       <div class="hero-ring">
         <div class="ring-face">
-          <span class="ring-pct">1,494</span>
+          <span class="ring-pct" id="heroCalories">0</span>
           <span class="ring-lbl">kcal logged today</span>
         </div>
       </div>
     </section>
 
-    <!-- QUICK ADD -->
-    <div class="section-label">// Quick add · your recent foods</div>
-    <div class="stat-grid" id="statGrid">
+    <!-- QUICK ADD / FOOD GRID -->
+    <div class="section-label" id="gridLabel">// Food database &amp; search</div>
+    <div class="stat-grid" id="statGrid"></div>
 
-      <div class="stat-card glass tilt">
-        <div class="stat-top">
-          <div class="stat-icon icon-calorie">
-            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round">
-              <path d="M12 2.7l5.7 5.7a8 8 0 1 1-11.4 0z" />
-            </svg>
-          </div>
-          <span class="pill">Per piece</span>
-        </div>
-        <div class="stat-value">268</div>
-        <div class="stat-label">Masala Dosa · 120g</div>
-        <div class="food-macro">
-          <span class="kcal">6g protein</span>
-          <button class="food-add" aria-label="Add Masala Dosa">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"
-              stroke-linecap="round">
-              <path d="M12 5v14M5 12h14" />
-            </svg>
-          </button>
-        </div>
-      </div>
+    <!-- LOGGED TODAY + CATEGORIES -->
+    <div class="two-col" style="margin-top: 28px;">
 
-      <div class="stat-card glass tilt">
-        <div class="stat-top">
-          <div class="stat-icon icon-protein">
-            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round">
-              <circle cx="12" cy="12" r="9" />
-              <path d="M12 17V7" />
-            </svg>
-          </div>
-          <span class="pill">Per serving</span>
-        </div>
-        <div class="stat-value">438</div>
-        <div class="stat-label">Butter Chicken · 250g</div>
-        <div class="food-macro">
-          <span class="kcal">32g protein</span>
-          <button class="food-add" aria-label="Add Butter Chicken">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"
-              stroke-linecap="round">
-              <path d="M12 5v14M5 12h14" />
-            </svg>
-          </button>
-        </div>
-      </div>
-
-      <div class="stat-card glass tilt">
-        <div class="stat-top">
-          <div class="stat-icon icon-exercise">
-            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round">
-              <path d="M18 20V10M12 20V4M6 20v-6" />
-            </svg>
-          </div>
-          <span class="pill">Per bowl</span>
-        </div>
-        <div class="stat-value">198</div>
-        <div class="stat-label">Dal Tadka · 200ml</div>
-        <div class="food-macro">
-          <span class="kcal">12g protein</span>
-          <button class="food-add" aria-label="Add Dal Tadka">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"
-              stroke-linecap="round">
-              <path d="M12 5v14M5 12h14" />
-            </svg>
-          </button>
-        </div>
-      </div>
-
-      <div class="stat-card glass tilt">
-        <div class="stat-top">
-          <div class="stat-icon icon-meal">
-            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round">
-              <ellipse cx="12" cy="12" rx="9" ry="5" />
-            </svg>
-          </div>
-          <span class="pill">Per cup</span>
-        </div>
-        <div class="stat-value">216</div>
-        <div class="stat-label">Brown Rice · 180g</div>
-        <div class="food-macro">
-          <span class="kcal">5g protein</span>
-          <button class="food-add" aria-label="Add Brown Rice">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"
-              stroke-linecap="round">
-              <path d="M12 5v14M5 12h14" />
-            </svg>
-          </button>
-        </div>
-      </div>
-
-    </div>
-
-    <!-- RECENT SEARCHES + CATEGORIES -->
-    <div class="two-col">
-
-      <div class="panel glass">
+      <div class="panel glass" id="todayLoggedPanel">
         <div class="panel-head">
-          <h3>Recently searched</h3>
-          <a href="/dashboard/favorites" class="link">View favorites</a>
+          <h3>Logged Today</h3>
+          <span class="link" id="todayTotalLabel">0 kcal</span>
         </div>
-
-        <div class="meal-group">
-          <div class="meal-item"><span>Greek yogurt & granola bowl</span><span>260 cal</span></div>
-          <div class="meal-item"><span>Grilled chicken & quinoa bowl</span><span>540 cal</span></div>
-          <div class="meal-item"><span>Protein shake</span><span>290 cal</span></div>
-          <div class="meal-item"><span>Almonds, 30g</span><span>174 cal</span></div>
-          <div class="meal-item"><span>Dark chocolate square</span><span>70 cal</span></div>
+        <div class="meal-group" id="todayMealList">
+          <div style="padding: 16px; color: var(--ink-2); font-size: 13.5px;">No meals logged today yet.</div>
         </div>
       </div>
 
@@ -1414,78 +1465,13 @@
         <div class="panel-head">
           <h3>Browse by category</h3>
         </div>
-
-        <a href="#" class="activity-row linkable">
-          <div class="activity-dot"
-            style="background:linear-gradient(145deg, var(--calorie-a), var(--calorie-b)); box-shadow:0 8px 16px -8px rgba(52,211,153,.55), inset 0 1px 1px rgba(255,255,255,.35);">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
-              <path d="M4 21V9a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v12" />
-              <path d="M4 15h16" />
-            </svg>
-          </div>
-          <div>
-            <div class="activity-name">Indian breads</div>
-            <div class="activity-detail">124 items</div>
-          </div>
-          <svg class="cat-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-            stroke-width="2" stroke-linecap="round">
-            <path d="M9 6l6 6-6 6" />
-          </svg>
-        </a>
-
-        <a href="#" class="activity-row linkable">
-          <div class="activity-dot"
-            style="background:linear-gradient(145deg, var(--meal-a), var(--meal-b)); box-shadow:0 8px 16px -8px rgba(219,39,119,.5), inset 0 1px 1px rgba(255,255,255,.35);">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
-              <path d="M3 10h18M4 10l1-5h14l1 5M4 10v9a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-9" />
-            </svg>
-          </div>
-          <div>
-            <div class="activity-name">Curries & gravies</div>
-            <div class="activity-detail">312 items</div>
-          </div>
-          <svg class="cat-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-            stroke-width="2" stroke-linecap="round">
-            <path d="M9 6l6 6-6 6" />
-          </svg>
-        </a>
-
-        <a href="#" class="activity-row linkable">
-          <div class="activity-dot">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
-              <ellipse cx="12" cy="12" rx="9" ry="5" />
-            </svg>
-          </div>
-          <div>
-            <div class="activity-name">Rice & biryani</div>
-            <div class="activity-detail">89 items</div>
-          </div>
-          <svg class="cat-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-            stroke-width="2" stroke-linecap="round">
-            <path d="M9 6l6 6-6 6" />
-          </svg>
-        </a>
-
-        <a href="#" class="activity-row linkable">
-          <div class="activity-dot"
-            style="background:linear-gradient(145deg, var(--protein-a), var(--protein-b)); box-shadow:0 8px 16px -8px rgba(96,165,250,.55), inset 0 1px 1px rgba(255,255,255,.35);">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
-              <path d="M12 2v20M5 8l7-6 7 6M5 16l7 6 7-6" />
-            </svg>
-          </div>
-          <div>
-            <div class="activity-name">Snacks & chaats</div>
-            <div class="activity-detail">256 items</div>
-          </div>
-          <svg class="cat-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-            stroke-width="2" stroke-linecap="round">
-            <path d="M9 6l6 6-6 6" />
-          </svg>
-        </a>
+        <div id="categoryList">
+          <div style="padding: 16px; color: var(--ink-2); font-size: 13.5px;">Loading categories...</div>
+        </div>
 
         <div class="empty-state" style="padding-top:16px; padding-bottom:4px;">
-          <p>Can't find it? Log a custom food in seconds.</p>
-          <a href="/dashboard/food/custom" class="btn btn-exercise">+ Add custom food</a>
+          <p>Can't find your food? Add custom nutrition in seconds.</p>
+          <button class="btn btn-exercise" onclick="openCustomFoodModal()">+ Add custom food</button>
         </div>
       </div>
 
@@ -1493,10 +1479,135 @@
 
   </main>
 
+  <!-- FOOD DETAIL & LOG MODAL -->
+  <div class="modal-overlay" id="foodModal">
+    <div class="modal-card glass">
+      <div class="modal-head">
+        <div>
+          <h3 class="modal-title" id="mFoodName">Food Details</h3>
+          <span style="font-size:12px; color:var(--ink-2);" id="mFoodBrand">Generic</span>
+        </div>
+        <button class="modal-close" onclick="closeFoodModal()">&times;</button>
+      </div>
+
+      <div class="macro-grid">
+        <div class="macro-box">
+          <div class="val" id="mCal" style="color:var(--calorie-a)">0</div>
+          <div class="lbl">Calories</div>
+        </div>
+        <div class="macro-box">
+          <div class="val" id="mPro" style="color:var(--protein-a)">0g</div>
+          <div class="lbl">Protein</div>
+        </div>
+        <div class="macro-box">
+          <div class="val" id="mCarb" style="color:#fbbf24">0g</div>
+          <div class="lbl">Carbs</div>
+        </div>
+        <div class="macro-box">
+          <div class="val" id="mFat" style="color:var(--exercise-a)">0g</div>
+          <div class="lbl">Fat</div>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Servings / Quantity</label>
+          <input type="number" id="mQuantity" value="1" min="0.25" step="0.25" class="form-input">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Serving Unit</label>
+          <input type="text" id="mUnit" value="serving" class="form-input" readonly>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Meal Type</label>
+          <select id="mMealType" class="form-select">
+            <option value="snack">Snack</option>
+            <option value="breakfast">Breakfast</option>
+            <option value="lunch">Lunch</option>
+            <option value="dinner">Dinner</option>
+            <option value="pre_workout">Pre-Workout</option>
+            <option value="post_workout">Post-Workout</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Date</label>
+          <input type="date" id="mDate" class="form-input">
+        </div>
+      </div>
+
+      <button class="btn-submit" id="btnLogMeal" onclick="submitLogMeal()">Log to Daily Meals</button>
+    </div>
+  </div>
+
+  <!-- CUSTOM FOOD MODAL -->
+  <div class="modal-overlay" id="customFoodModal">
+    <div class="modal-card glass">
+      <div class="modal-head">
+        <h3 class="modal-title">+ Add Custom Food</h3>
+        <button class="modal-close" onclick="closeCustomFoodModal()">&times;</button>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Food Name *</label>
+        <input type="text" id="cName" placeholder="e.g. Homemade Upma" class="form-input" required>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Brand / Source</label>
+          <input type="text" id="cBrand" placeholder="e.g. Home" class="form-input">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Serving Size &amp; Unit</label>
+          <div style="display:flex; gap:6px;">
+            <input type="number" id="cServingSize" value="1" min="0.1" class="form-input" style="width:70px;">
+            <input type="text" id="cServingUnit" placeholder="bowl / g / piece" class="form-input">
+          </div>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Calories (kcal) *</label>
+          <input type="number" id="cCalories" placeholder="200" class="form-input" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Protein (g)</label>
+          <input type="number" id="cProtein" placeholder="8" class="form-input">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Carbs (g)</label>
+          <input type="number" id="cCarbs" placeholder="30" class="form-input">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Fat (g)</label>
+          <input type="number" id="cFat" placeholder="5" class="form-input">
+        </div>
+      </div>
+
+      <button class="btn-submit" onclick="submitCustomFood()">Save &amp; Open Food</button>
+    </div>
+  </div>
+
   <script src="/js/api.js"></script>
   <script>
-    async function initFoodSearch() {
-      // 1. Fetch user to update nav
+    let currentFood = null;
+    let allCategories = [];
+
+    function formatDateISO(d) {
+      const year = d.getFullYear();
+      const month = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${year}-${month}-${day}`;
+    }
+
+    async function initPageUser() {
       try {
         const { data: { user } } = await api.getMe();
         if (user && user.isProfileComplete === false) {
@@ -1516,83 +1627,134 @@
           if (menuEmail) menuEmail.textContent = user.email || '';
         }
       } catch(e) {}
+    }
 
-      // 2. Fetch and render recent foods on load
-      await renderRecentFoods();
-      
-      // 3. Setup search input
+    async function initFoodSearch() {
+      initPageUser();
+      document.getElementById('mDate').value = formatDateISO(new Date());
+
+      await Promise.allSettled([
+        loadCategories(),
+        loadTodayMeals(),
+        performSearch('')
+      ]);
+
       const searchInput = document.getElementById('foodSearchInput');
       let searchTimeout;
-      
       searchInput.addEventListener('input', (e) => {
         clearTimeout(searchTimeout);
         const query = e.target.value.trim();
-        if (query.length > 1) {
-          searchTimeout = setTimeout(() => performSearch(query), 400);
-        } else if (query.length === 0) {
-          renderRecentFoods();
-        }
+        searchTimeout = setTimeout(() => performSearch(query), 350);
+      });
+
+      document.querySelectorAll('#categoryChips .chip').forEach(chip => {
+        chip.addEventListener('click', (e) => {
+          if (chip.getAttribute('onclick')) return;
+          document.querySelectorAll('#categoryChips .chip').forEach(c => c.classList.remove('active'));
+          chip.classList.add('active');
+          const q = chip.getAttribute('data-query') || '';
+          const catId = chip.getAttribute('data-category') || '';
+          if (q) searchInput.value = q;
+          else if (!catId) searchInput.value = '';
+          performSearch(searchInput.value, catId);
+        });
       });
     }
-    
-    async function performSearch(query) {
+
+    async function loadCategories() {
       try {
-        const { data: foods } = await api.searchFoods(query);
-        renderFoodGrid(foods, `Search results for "${query}"`);
+        const res = await api.getFoodCategories();
+        allCategories = res.data?.categories || [];
+        renderCategoryList(allCategories);
       } catch (err) {
-        console.error(err);
+        console.error('Failed to load categories:', err);
       }
     }
 
-    async function renderRecentFoods() {
+    function renderCategoryList(categories) {
+      const container = document.getElementById('categoryList');
+      if (!container) return;
+      if (!categories || categories.length === 0) {
+        container.innerHTML = '<div style="padding:12px; color:var(--ink-2);">No categories found.</div>';
+        return;
+      }
+
+      container.innerHTML = categories.map(cat => `
+        <div class="activity-row linkable" onclick="filterByCategory('${cat.id}', '${cat.name}')">
+          <div class="activity-dot" style="background:linear-gradient(145deg, var(--calorie-a), var(--calorie-b)); font-size: 16px;">
+            ${cat.iconUrl || '🥗'}
+          </div>
+          <div>
+            <div class="activity-name">${cat.name}</div>
+            <div class="activity-detail">${cat._count?.foods || 0} items</div>
+          </div>
+          <svg class="cat-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M9 6l6 6-6 6" />
+          </svg>
+        </div>
+      `).join('');
+    }
+
+    function filterByCategory(categoryId, categoryName) {
+      const label = document.getElementById('gridLabel');
+      if (label) label.textContent = `// Category: ${categoryName}`;
+      performSearch('', categoryId);
+    }
+
+    async function performSearch(query = '', categoryId = '') {
+      const grid = document.getElementById('statGrid');
+      if (grid) grid.innerHTML = '<div style="grid-column:1/-1; padding:24px; color:var(--ink-2)">Searching foods...</div>';
+      
       try {
-        // Backend returns recent foods under { data: { foods } } for non-paginated GET?
-        // Let's assume standard response if getRecentFoods is populated
-        const response = await api.getRecentFoods();
-        const foods = response.data.foods || [];
-        renderFoodGrid(foods, 'Quick add · your recent foods');
+        const res = await api.searchFoods(query, categoryId);
+        const foods = res.data || res.foods || [];
+        const labelText = query ? `Search results for "${query}"` : (categoryId ? 'Category Results' : 'Explore Database Foods');
+        renderFoodGrid(foods, labelText);
       } catch (err) {
         console.error(err);
+        if (grid) grid.innerHTML = '<div style="grid-column:1/-1; padding:24px; color:#f87171">Failed to fetch foods. Please retry.</div>';
       }
     }
 
     function renderFoodGrid(foods, labelText) {
-      // Update label
-      const label = document.querySelector('.section-label');
+      const label = document.getElementById('gridLabel');
       if (label) label.textContent = `// ${labelText}`;
       
       const grid = document.getElementById('statGrid');
       if (!grid) return;
       
       if (!foods || foods.length === 0) {
-        grid.innerHTML = '<div style="grid-column:1/-1; padding:24px; color:var(--ink-2)">No foods found.</div>';
+        grid.innerHTML = `
+          <div style="grid-column:1/-1; padding:32px; text-align:center; color:var(--ink-2)">
+            <p style="margin-bottom:12px;">No matching foods found in the database.</p>
+            <button class="btn btn-exercise" onclick="openCustomFoodModal()">+ Create custom food</button>
+          </div>
+        `;
         return;
       }
       
       grid.innerHTML = foods.map(food => {
-        // Determine icon based on category or default
-        const iconClass = 'icon-calorie';
-        const calories = Math.round(food.calories || 0);
-        const protein = Math.round(food.proteinG || 0);
-        
+        const calories = Math.round(food.calories || food.foodVersions?.[0]?.nutritionalInfo?.calories || 0);
+        const protein = Math.round(food.proteinG || food.foodVersions?.[0]?.nutritionalInfo?.protein || 0);
+        const serving = `${food.servingSize || 1} ${food.servingUnit || 'serving'}`;
+
         return `
-          <div class="stat-card glass tilt">
+          <div class="stat-card glass tilt" onclick="openFoodModalFromData('${food.id}')">
             <div class="stat-top">
-              <div class="stat-icon ${iconClass}">
+              <div class="stat-icon icon-calorie">
                 <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round">
                   <circle cx="12" cy="12" r="9" />
                   <path d="M12 17V7" />
                 </svg>
               </div>
-              <span class="pill">${food.servingSize || 'Serving'}</span>
+              <span class="pill">${serving}</span>
             </div>
-            <div class="stat-value">${calories}</div>
-            <div class="stat-label">${food.name}</div>
+            <div class="stat-value">${calories} <span style="font-size:14px; font-weight:500; color:var(--ink-2)">kcal</span></div>
+            <div class="stat-label">${food.name} ${food.brandName ? `· ${food.brandName}` : ''}</div>
             <div class="food-macro">
               <span class="kcal">${protein}g protein</span>
-              <button class="food-add" aria-label="Add ${food.name}" onclick="addMeal('${food.id}')">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"
-                  stroke-linecap="round">
+              <button class="food-add" aria-label="Add ${food.name}" onclick="event.stopPropagation(); openFoodModalFromData('${food.id}')">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
                   <path d="M12 5v14M5 12h14" />
                 </svg>
               </button>
@@ -1601,30 +1763,191 @@
         `;
       }).join('');
       
-      // Re-initialize tilt effect for new cards
       initTilt();
     }
-    
-    async function addMeal(foodId) {
+
+    async function openFoodModalFromData(foodId) {
       try {
-        const payload = {
-          foodId: foodId,
-          mealType: 'Snack', // Default for now
-          date: new Date().toISOString(),
-          servings: 1
-        };
-        await api.logMeal(payload);
-        alert('Meal logged successfully!');
+        const res = await api.getFoodById(foodId);
+        const food = res.data?.food || res.food || res;
+        currentFood = food;
+
+        document.getElementById('mFoodName').textContent = food.name;
+        document.getElementById('mFoodBrand').textContent = food.brandName ? `Brand: ${food.brandName}` : 'Generic Food';
+        document.getElementById('mUnit').value = food.servingUnit || 'serving';
+        document.getElementById('mQuantity').value = '1';
+
+        updateModalMacros();
+        document.getElementById('foodModal').classList.add('active');
       } catch (err) {
-        console.error(err);
-        alert('Error logging meal');
+        console.error('Failed to open food details:', err);
       }
     }
 
-    // Call init on load
+    function updateModalMacros() {
+      if (!currentFood) return;
+      const qty = parseFloat(document.getElementById('mQuantity').value) || 1;
+      const baseCal = Number(currentFood.calories || currentFood.foodVersions?.[0]?.nutritionalInfo?.calories || 0);
+      const basePro = Number(currentFood.proteinG || currentFood.foodVersions?.[0]?.nutritionalInfo?.protein || 0);
+      const baseCarb = Number(currentFood.carbsG || currentFood.foodVersions?.[0]?.nutritionalInfo?.carbs || 0);
+      const baseFat = Number(currentFood.fatG || currentFood.foodVersions?.[0]?.nutritionalInfo?.fat || 0);
+
+      document.getElementById('mCal').textContent = Math.round(baseCal * qty);
+      document.getElementById('mPro').textContent = `${(basePro * qty).toFixed(1)}g`;
+      document.getElementById('mCarb').textContent = `${(baseCarb * qty).toFixed(1)}g`;
+      document.getElementById('mFat').textContent = `${(baseFat * qty).toFixed(1)}g`;
+    }
+
+    document.getElementById('mQuantity').addEventListener('input', updateModalMacros);
+
+    function closeFoodModal() {
+      document.getElementById('foodModal').classList.remove('active');
+    }
+
+    async function submitLogMeal() {
+      if (!currentFood) return;
+      const qty = parseFloat(document.getElementById('mQuantity').value) || 1;
+      const mealType = document.getElementById('mMealType').value.toLowerCase();
+      const dateVal = document.getElementById('mDate').value || formatDateISO(new Date());
+
+      const btn = document.getElementById('btnLogMeal');
+      btn.disabled = true;
+      btn.textContent = 'Logging meal...';
+
+      try {
+        const payload = {
+          name: `${currentFood.name} (${mealType})`,
+          mealType: mealType,
+          date: new Date(dateVal).toISOString(),
+          items: [{
+            foodId: currentFood.id,
+            quantity: qty,
+            unit: currentFood.servingUnit || 'serving'
+          }]
+        };
+
+        await api.logMeal(payload);
+        closeFoodModal();
+        await loadTodayMeals();
+        alert(`Successfully logged ${currentFood.name} to ${mealType}!`);
+      } catch (err) {
+        console.error(err);
+        alert(err.message || 'Error logging meal. Please try again.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Log to Daily Meals';
+      }
+    }
+
+    function openCustomFoodModal() {
+      document.getElementById('customFoodModal').classList.add('active');
+    }
+
+    function closeCustomFoodModal() {
+      document.getElementById('customFoodModal').classList.remove('active');
+    }
+
+    async function submitCustomFood() {
+      const name = document.getElementById('cName').value.trim();
+      const calories = parseFloat(document.getElementById('cCalories').value);
+
+      if (!name || isNaN(calories)) {
+        alert('Please enter food name and calories.');
+        return;
+      }
+
+      const brandName = document.getElementById('cBrand').value.trim();
+      const servingSize = parseFloat(document.getElementById('cServingSize').value) || 1;
+      const servingUnit = document.getElementById('cServingUnit').value.trim() || 'serving';
+      const protein = parseFloat(document.getElementById('cProtein').value) || 0;
+      const carbs = parseFloat(document.getElementById('cCarbs').value) || 0;
+      const fat = parseFloat(document.getElementById('cFat').value) || 0;
+
+      try {
+        const payload = {
+          name,
+          brandName,
+          servingSize,
+          servingUnit,
+          nutrition: { calories, protein, carbs, fat }
+        };
+
+        const res = await api.createFood(payload);
+        const food = res.data?.food || res.food;
+        closeCustomFoodModal();
+
+        await performSearch('');
+        if (food && food.id) {
+          openFoodModalFromData(food.id);
+        }
+      } catch (err) {
+        console.error(err);
+        alert(err.message || 'Failed to create custom food.');
+      }
+    }
+
+    async function loadTodayMeals() {
+      try {
+        const todayStr = formatDateISO(new Date());
+        const res = await api.getMeals(todayStr);
+        const meals = res.data?.meals || [];
+        renderTodayLogged(meals);
+      } catch (err) {
+        console.error('Failed to load today meals:', err);
+      }
+    }
+
+    function renderTodayLogged(meals) {
+      const listEl = document.getElementById('todayMealList');
+      const totalEl = document.getElementById('todayTotalLabel');
+      const heroCalEl = document.getElementById('heroCalories');
+
+      let totalCal = 0;
+      meals.forEach(m => totalCal += Number(m.totalCalories || 0));
+
+      if (totalEl) totalEl.textContent = `${Math.round(totalCal)} kcal`;
+      if (heroCalEl) heroCalEl.textContent = Math.round(totalCal).toLocaleString();
+
+      if (!listEl) return;
+      if (!meals || meals.length === 0) {
+        listEl.innerHTML = '<div style="padding:16px; color:var(--ink-2); font-size:13.5px;">No meals logged today yet.</div>';
+        return;
+      }
+
+      listEl.innerHTML = meals.map(meal => {
+        const cal = Math.round(meal.totalCalories || 0);
+        const pro = Math.round(meal.totalProtein || 0);
+        const mealTypeName = meal.mealType ? meal.mealType.toUpperCase().replace('_', ' ') : 'MEAL';
+        const itemName = meal.mealItems?.[0]?.foodVersion?.name || meal.notes || mealTypeName;
+
+        return `
+          <div class="meal-item" style="display:flex; align-items:center; justify-content:space-between; padding:10px 4px; border-bottom:1px solid var(--glass-border);">
+            <div>
+              <div style="font-weight:600; font-size:14px; color:var(--ink-0);">${itemName}</div>
+              <div style="font-size:11.5px; color:var(--ink-2);">${mealTypeName} · ${pro}g protein</div>
+            </div>
+            <div style="display:flex; align-items:center; gap:10px;">
+              <span style="font-family:'JetBrains Mono'; font-size:13px; font-weight:700; color:var(--calorie-a);">${cal} kcal</span>
+              <button onclick="deleteLoggedMeal('${meal.id}')" style="border:none; background:none; color:var(--ink-3); cursor:pointer; font-size:16px;" title="Remove meal">&times;</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function deleteLoggedMeal(mealId) {
+      if (!confirm('Are you sure you want to delete this logged meal?')) return;
+      try {
+        await api.deleteMeal(mealId);
+        await loadTodayMeals();
+      } catch (err) {
+        console.error(err);
+        alert('Failed to delete meal');
+      }
+    }
+
     document.addEventListener('DOMContentLoaded', initFoodSearch);
     
-    // Existing theme toggle
     const themeBtn = document.getElementById('themeToggle');
     themeBtn.addEventListener('click', () => {
       const body = document.body;
@@ -1633,7 +1956,6 @@
       themeBtn.textContent = isLight ? '☾' : '☀';
     });
 
-    // Existing avatar dropdown
     const avatarBtn = document.getElementById('avatarBtn');
     const avatarMenu = document.getElementById('avatarMenu');
     if (avatarBtn && avatarMenu) {
@@ -1660,7 +1982,6 @@
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (!reduceMotion) {
         document.querySelectorAll('.tilt').forEach(card => {
-          // Remove old event listeners to prevent duplicate triggers
           const newCard = card.cloneNode(true);
           card.parentNode.replaceChild(newCard, card);
           
@@ -1668,14 +1989,13 @@
             const r = newCard.getBoundingClientRect();
             const x = (e.clientX - r.left) / r.width - 0.5;
             const y = (e.clientY - r.top) / r.height - 0.5;
-            newCard.style.transform = \`perspective(700px) rotateX(\${(-y * 7).toFixed(2)}deg) rotateY(\${(x * 7).toFixed(2)}deg) translateY(-3px)\`;
+            newCard.style.transform = `perspective(700px) rotateX(${(-y * 7).toFixed(2)}deg) rotateY(${(x * 7).toFixed(2)}deg) translateY(-3px)`;
           });
           newCard.addEventListener('mouseleave', () => {
             newCard.style.transform = 'perspective(700px) rotateX(0deg) rotateY(0deg) translateY(0px)';
           });
         });
       }
-    }
   </script>
 
 </body>
