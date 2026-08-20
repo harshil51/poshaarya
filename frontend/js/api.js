@@ -23,6 +23,9 @@ const api = {
       const data = await response.json();
       
       if (!response.ok) {
+        if (response.status === 401) {
+          window.location.href = '/login';
+        }
         throw new Error(data.message || 'API request failed');
       }
       

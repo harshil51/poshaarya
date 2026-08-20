@@ -1129,58 +1129,6 @@
     </div>
   </main>
 
-  <footer class="wrap">
-    <div class="footer-glass glass">
-      <div class="footer-grid">
-        <div>
-          <div class="nav-brand">
-            <div class="logo-mark">P</div>
-            <span class="brand-name">Poshaarya</span>
-          </div>
-          <p class="footer-desc">Your AI-powered nutrition, health & fitness companion. Track meals, workouts, and reach
-            your goals with clarity.</p>
-        </div>
-        <div class="footer-col">
-          <h5>Product</h5>
-          <a href="/features">Features</a>
-          <a href="/pricing">Pricing</a>
-          <a href="/recipes">Recipes</a>
-          <a href="/blog">Blog</a>
-        </div>
-        <div class="footer-col">
-          <h5>Company</h5>
-          <a href="/about">About us</a>
-          <a href="/contact">Contact</a>
-          <a href="/careers">Careers</a>
-          <a href="/privacy">Privacy policy</a>
-        </div>
-        <div class="footer-col">
-          <h5>Resources</h5>
-          <a href="/nutrition-guide">Nutrition guide</a>
-          <a href="/workout-plans">Workout plans</a>
-          <a href="/bmi-calculator">BMI calculator</a>
-          <a href="/help-center">Help center</a>
-        </div>
-        <div class="footer-col">
-          <h5>Stay updated</h5>
-          <p style="font-size:13px; color:var(--ink-2);">Weekly nutrition tips, no spam.</p>
-          <div class="newsletter-input">
-            <input type="email" placeholder="you@email.com">
-            <button>Subscribe</button>
-          </div>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <span>© 2026 Poshaarya. All rights reserved.</span>
-        <div>
-          <a href="/privacy">Privacy</a>
-          <a href="/terms">Terms</a>
-          <a href="/cookies">Cookies</a>
-        </div>
-      </div>
-    </div>
-  </footer>
-
   <script>
     // theme toggle
     const themeBtn = document.getElementById('themeToggle');
@@ -1255,7 +1203,7 @@
         avatarBtn.setAttribute('aria-expanded', isOpen);
       });
       document.addEventListener('click', (e) => {
-        if (!avatarMenu.contains(e.target) && e.target !== avatarBtn) {
+        if (!avatarMenu.contains(e.target) && !avatarBtn.contains(e.target)) {
           avatarMenu.classList.remove('open');
           avatarBtn.setAttribute('aria-expanded', 'false');
         }
