@@ -1440,7 +1440,10 @@ tr:hover td {
 
 
     /* ============ NAV ============ */
-    ;
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
       padding: 16px 0;
     }
 
@@ -2039,6 +2042,25 @@ tr:hover td {
               <option value="EXTRA_ACTIVE">Extra Active (Hard exercise & physical job)</option>
             </select>
           </div>
+          <div class="form-group">
+            <label class="form-label">Primary Goal *</label>
+            <select id="primaryGoal" class="form-select" required>
+              <option value="">Select Goal</option>
+              <option value="weight_loss">Weight Loss</option>
+              <option value="maintain_weight">Maintain Weight</option>
+              <option value="weight_gain">Weight Gain</option>
+              <option value="build_muscle">Build Muscle</option>
+            </select>
+          </div>
+        </div>
+        
+        <div id="fitnessMetricsSection" style="display:none; margin-bottom: var(--space-4); background: var(--primary-50); padding: var(--space-4); border-radius: var(--radius-lg); border: 1px solid var(--primary-200);">
+          <h4 style="margin-bottom: var(--space-2); color: var(--primary-700); font-size: var(--text-base);">Your Computed Metrics</h4>
+          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4);">
+             <div><span style="font-size: var(--text-xs); color: var(--gray-500);">BMI</span><div id="computedBMI" style="font-size: var(--text-lg); font-weight: bold; color: var(--gray-900);">--</div></div>
+             <div><span style="font-size: var(--text-xs); color: var(--gray-500);">Category</span><div id="computedBMICategory" style="font-size: var(--text-lg); font-weight: bold; color: var(--gray-900); text-transform: capitalize;">--</div></div>
+             <div><span style="font-size: var(--text-xs); color: var(--gray-500);">Est. TDEE</span><div id="computedTDEE" style="font-size: var(--text-lg); font-weight: bold; color: var(--gray-900);">-- kcal</div></div>
+          </div>
         </div>
         <div class="form-group">
           <label class="form-label">Medical Conditions / Allergies</label>
@@ -2106,6 +2128,17 @@ tr:hover td {
           if (user.fitnessProfile.currentWeightKg) document.getElementById('currentWeightKg').value = user.fitnessProfile.currentWeightKg;
           if (user.fitnessProfile.targetWeightKg) document.getElementById('targetWeightKg').value = user.fitnessProfile.targetWeightKg;
           if (user.fitnessProfile.activityLevel) document.getElementById('activityLevel').value = user.fitnessProfile.activityLevel.toUpperCase();
+          
+          if (user.fitnessProfile.fitnessGoals && Array.isArray(user.fitnessProfile.fitnessGoals) && user.fitnessProfile.fitnessGoals.length > 0) {
+            document.getElementById('primaryGoal').value = user.fitnessProfile.fitnessGoals[0];
+          }
+          
+          if (user.fitnessProfile.bmi) {
+            document.getElementById('fitnessMetricsSection').style.display = 'block';
+            document.getElementById('computedBMI').textContent = user.fitnessProfile.bmi;
+            document.getElementById('computedBMICategory').textContent = user.fitnessProfile.bmiCategory || '--';
+            document.getElementById('computedTDEE').textContent = user.fitnessProfile.tdee ? `${user.fitnessProfile.tdee} kcal` : '--';
+          }
         }
 
         if (user.healthProfile && user.healthProfile.medicalConditions) {
@@ -2164,13 +2197,15 @@ tr:hover td {
         const targetWeightKgVal = document.getElementById('targetWeightKg').value;
         const targetWeightKg = targetWeightKgVal ? parseFloat(targetWeightKgVal) : null;
         const activityLevel = document.getElementById('activityLevel').value;
+        const primaryGoal = document.getElementById('primaryGoal').value;
         const medicalConditions = document.getElementById('medicalConditions').value;
 
         await api.upsertFitnessProfile({
           currentHeightCm: heightCm,
           currentWeightKg,
           targetWeightKg,
-          activityLevel
+          activityLevel,
+          fitnessGoals: primaryGoal ? [primaryGoal] : []
         });
 
         if (medicalConditions) {
