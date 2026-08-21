@@ -78,7 +78,7 @@ const api = {
   // ─── Daily Calories & Macros ─────────────────────────────
   async getDailySummary(date) {
     const dateStr = date ? `?date=${date}` : '';
-    return this.request(`/daily-calories${dateStr}`);
+    return this.request(`/daily-calories/daily${dateStr}`);
   },
 
   // ─── Meals ───────────────────────────────────────────────
@@ -137,7 +137,7 @@ const api = {
   // ─── Exercises ───────────────────────────────────────────
   async getExercises(date) {
     const dateStr = date ? `?date=${date}` : '';
-    return this.request(`/exercises${dateStr}`);
+    return this.request(`/exercises/logs${dateStr}`);
   },
 
   // ─── Analytics & Range Queries ────────────────────────────

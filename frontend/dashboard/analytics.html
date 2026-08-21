@@ -19,15 +19,15 @@
       --void-2: #0d1326;
       --void-3: #121a33;
 
-      --emerald: #34d399;
+      --emerald: #66bb6a;
       /* calories */
-      --emerald-b: #0ea672;
+      --emerald-b: #2e7d32;
       --sapphire: #60a5fa;
       /* protein */
       --sapphire-b: #2563eb;
-      --teal: #2dd4bf;
+      --teal: #81c784;
       /* exercise */
-      --teal-b: #0d9488;
+      --teal-b: #56a55a;
       --rose: #f472b6;
       /* meals */
       --rose-b: #db2777;
@@ -242,7 +242,7 @@
       box-shadow:
         0 1px 0 var(--glass-hi) inset,
         0 -1px 12px rgba(0, 0, 0, .25) inset,
-        0 34px 60px -18px rgba(52, 211, 153, .28),
+        0 34px 60px -18px rgba(102, 187, 106, .28),
         0 2px 10px rgba(0, 0, 0, .3);
     }
 
@@ -250,7 +250,7 @@
     .nav {
       position: sticky;
       top: 0;
-      z-index: 50;
+      z-index: 1000;
       padding: 16px 0;
     }
 
@@ -286,7 +286,7 @@
       font-weight: 800;
       color: #04120c;
       font-size: 18px;
-      box-shadow: 0 8px 18px -6px rgba(52, 211, 153, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.5), inset 0 -3px 5px rgba(0, 0, 0, 0.15);
+      box-shadow: 0 8px 18px -6px rgba(102, 187, 106, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.5), inset 0 -3px 5px rgba(0, 0, 0, 0.15);
       transform: perspective(300px) rotateX(6deg);
     }
 
@@ -541,7 +541,7 @@
     .tab.active {
       color: #04140d;
       background: linear-gradient(135deg, var(--emerald), var(--teal));
-      box-shadow: 0 6px 16px -4px rgba(52, 211, 153, .55);
+      box-shadow: 0 6px 16px -4px rgba(102, 187, 106, .55);
     }
 
     /* ─── Grids ─── */
@@ -1024,6 +1024,7 @@
           </div>
         </div>
       </div>
+    </div>
   </nav>
 
   <main class="stage">
@@ -1552,7 +1553,7 @@
             data: {
               labels,
               datasets: [
-                { label: 'Consumed', data: consumed, backgroundColor: '#34d399', borderRadius: 6, borderSkipped: false },
+                { label: 'Consumed', data: consumed, backgroundColor: '#66bb6a', borderRadius: 6, borderSkipped: false },
                 { label: 'Burned', data: burned, backgroundColor: '#f59e0b', borderRadius: 6, borderSkipped: false }
               ]
             },
@@ -1579,7 +1580,7 @@
             type: 'doughnut',
             data: {
               labels: ['Protein', 'Carbs', 'Fat'],
-              datasets: [{ data: macroData, backgroundColor: ['#60a5fa', '#f59e0b', '#2dd4bf'], borderWidth: 0, hoverOffset: 8 }]
+              datasets: [{ data: macroData, backgroundColor: ['#60a5fa', '#f59e0b', '#81c784'], borderWidth: 0, hoverOffset: 8 }]
             },
             options: {
               responsive: true, maintainAspectRatio: false, cutout: '68%',
