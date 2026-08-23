@@ -1,5 +1,5 @@
 const authService = require('../../services/auth/auth.service');
-const config = require('../../config/environment');
+const { setAuthCookies, clearAuthCookies } = require('../../utils/authCookies');
 
 class WebAuthController {
   async login(req, res, _next) {
@@ -11,15 +11,11 @@ class WebAuthController {
       }
 
       const result = await authService.login({ email, password, rememberMe: !!rememberMe });
-      const maxAge = rememberMe ? 30 * 24 * 60 * 60 * 1000 : 7 * 24 * 60 * 60 * 1000;
 
-      res.cookie('token', result.tokens.accessToken, {
-        httpOnly: true,
-        secure: config.app.isProduction,
-        sameSite: 'lax',
-        path: '/',
-        maxAge,
-      });
+      // Set BOTH the access and refresh cookies. Without the refresh cookie the
+      // session dies when the short-lived access token expires (~15m), which
+      // silently logged users out on any page opened after that window.
+      setAuthCookies(res, result.tokens, !!rememberMe);
 
       return res.status(200).json({ success: true, redirect: '/dashboard' });
     } catch (err) {
@@ -65,7 +61,7 @@ class WebAuthController {
       // Ignore cookie parsing error during logout
     }
 
-    res.clearCookie('token', { path: '/' });
+    clearAuthCookies(res);
     return res.redirect('/login');
   }
 }

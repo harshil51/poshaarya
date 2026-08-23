@@ -51,7 +51,9 @@ jobs:
           cache: 'npm'
       - run: npm ci
       - run: npx prisma generate
-      - run: npx prisma db push
+      # Apply committed migrations to a fresh DB — this validates the migration
+      # files themselves (the same command runs in production).
+      - run: npx prisma migrate deploy
         env:
           DATABASE_URL: mysql://root:testpass@localhost:3306/poshaarya_test
       - run: npm test

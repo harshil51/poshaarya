@@ -32,4 +32,6 @@ ENTRYPOINT ["/sbin/tini", "--"]
 HEALTHCHECK --interval=30s --timeout=10s --start-period=40s --retries=3 \
   CMD curl -f http://localhost:8080/health || exit 1
 
-CMD ["node", "src/server.js"]
+# Apply any pending DB migrations, then start the server. `migrate deploy` only
+# runs committed migrations (never generates/resets), so it is safe for prod.
+CMD ["sh", "-c", "npx prisma migrate deploy && node src/server.js"]

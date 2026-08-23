@@ -110,11 +110,21 @@ cp .env.example .env
 *(See the [Environment Variables](#environment-variables) section below for required keys).*
 
 ### 4. Database Setup (Prisma)
-Generate the Prisma client and push the schema to your local MySQL database.
+Generate the Prisma client, then apply migrations to create the schema.
 ```bash
 npm run prisma:generate
-npm run prisma:push
+npm run prisma:migrate        # dev: creates/apply migrations (prisma migrate dev)
 ```
+For production/CI, apply the committed migrations without generating new ones:
+```bash
+npm run prisma:migrate:prod   # prisma migrate deploy
+```
+> **Existing database (created previously with `prisma db push`)?** Baseline it once so
+> Prisma records the current schema as already applied — this does **not** touch your data:
+> ```bash
+> npx prisma migrate resolve --applied <migration_name>   # e.g. 20260823125433_init
+> ```
+
 *Optional: Seed the database with initial data.*
 ```bash
 npm run prisma:seed

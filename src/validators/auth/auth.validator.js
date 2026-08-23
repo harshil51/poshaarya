@@ -99,9 +99,10 @@ const changePasswordSchema = Joi.object({
 });
 
 const refreshTokenSchema = Joi.object({
-  refreshToken: Joi.string().required().messages({
-    'any.required': 'Refresh token is required',
-  }),
+  // Optional: web/browser clients send the refresh token via an httpOnly cookie
+  // (not readable by JS), so the body is empty for them. Native/API clients may
+  // still pass it in the body. The controller resolves cookie-first, body-second.
+  refreshToken: Joi.string().optional(),
 });
 
 const updateProfileSchema = Joi.object({

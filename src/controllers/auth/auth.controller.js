@@ -5,7 +5,9 @@ const REFRESH_TOKEN_COOKIE = 'refreshToken';
 const COOKIE_OPTIONS = {
   httpOnly: true,
   secure: process.env.NODE_ENV === 'production',
-  sameSite: 'strict',
+  // 'lax' (not 'strict') so the cookie is sent on top-level navigations after
+  // login/redirect; 'strict' silently drops it on some navigations.
+  sameSite: 'lax',
   path: '/',
 };
 

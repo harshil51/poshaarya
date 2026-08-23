@@ -19,7 +19,8 @@ uploads/*
 !uploads/.gitkeep
 
 # Prisma
-prisma/migrations/
+# NOTE: prisma/migrations/ is intentionally committed — migrations are the
+# source of truth for production schema changes (applied via `migrate deploy`).
 
 # Build
 dist/
